@@ -1,0 +1,2947 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snapgram Studio — 50 Ide Layout Estetik (9:16)</title>
+  <meta name="description" content="Koleksi 50 ide layout Snapgram / Instagram Story estetik interaktif dengan editor teks, upload foto, palet warna, filter analog, dan ekspor PNG 1080x1920." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238C5C3E' stroke-width='2'%3E%3Crect x='6' y='2.5' width='12' height='19' rx='2.5'/%3E%3Ccircle cx='12' cy='13' r='2.8'/%3E%3C/svg%3E" />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    .story-card-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 9 / 16;
+      border-radius: 0.75rem;
+      overflow: hidden;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .story-hover {
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .story-hover:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+    }
+    .story-hover:hover .card-preview-inner {
+      transform: scale(1.018);
+    }
+    .card-preview-inner {
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes modalFade {
+      from { opacity: 0; transform: translateY(10px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-anim { animation: modalFade 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translate(-50%, 10px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .toast-anim { animation: toastIn 0.2s ease-out forwards; }
+    .tab-pill {
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    input[type="text"], textarea, select {
+      outline: none;
+    }
+    input[type="text"]:focus, textarea:focus, select:focus {
+      border-color: var(--primary);
+    }
+    .ig-safe-overlay {
+      pointer-events: none;
+      background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.62) 0%,
+        rgba(0, 0, 0, 0.18) 14%,
+        rgba(0, 0, 0, 0) 24%,
+        rgba(0, 0, 0, 0) 78%,
+        rgba(0, 0, 0, 0.56) 100%
+      );
+    }
+    .editor-stage {
+      width: 100%;
+      max-width: min(300px, 39vh);
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-[var(--background)]/95 backdrop-blur border-b border-[var(--border)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center shrink-0 shadow-sm">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="2.5" width="12" height="19" rx="2.5"></rect>
+              <line x1="9.5" y1="6" x2="14.5" y2="6"></line>
+              <circle cx="12" cy="13" r="2.8"></circle>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <h1 class="text-base sm:text-lg font-semibold tracking-tight truncate">Snapgram Studio</h1>
+              <span class="text-xs font-medium px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] shrink-0">50 Ide</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] truncate">Layout 9:16 estetik • edit teks, upload foto &amp; ekspor 1080×1920</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 w-full sm:w-auto">
+          <div class="relative flex-1 sm:w-64">
+            <svg class="w-4 h-4 text-[var(--muted-foreground)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+            </svg>
+            <input id="searchInput" type="text" placeholder="Cari layout, vibe, atau gaya..." class="w-full pl-9 pr-3 py-1.5 text-xs sm:text-sm rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)]" />
+          </div>
+          <button id="favFilterBtn" type="button" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-medium hover:border-[var(--primary)] transition shrink-0" title="Tampilkan favorit">
+            <svg id="favFilterIcon" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+            <span class="hidden sm:inline">Favorit</span>
+            <span id="favCount" class="tabular-nums text-[var(--muted-foreground)]">0</span>
+          </button>
+          <button id="randomBtn" type="button" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-medium hover:border-[var(--primary)] transition shrink-0" title="Pilih ide acak">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 3 21 3 21 8"></polyline>
+              <line x1="4" y1="20" x2="21" y2="3"></line>
+              <polyline points="21 16 21 21 16 21"></polyline>
+              <line x1="15" y1="15" x2="21" y2="21"></line>
+              <line x1="4" y1="4" x2="9" y2="9"></line>
+            </svg>
+            <span class="hidden md:inline">Acak</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Tabs + Global Palette Bar -->
+      <div class="mt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 min-w-0">
+        <nav id="categoryBar" class="flex flex-wrap items-center gap-1.5 min-w-0" aria-label="Kategori layout"></nav>
+        <div class="flex items-center gap-2 shrink-0">
+          <span class="text-xs text-[var(--muted-foreground)] hidden lg:inline">Palet Galeri:</span>
+          <div id="globalPaletteBar" class="flex items-center gap-1.5" role="group" aria-label="Palet warna global"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-6">
+    <!-- Status Row -->
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+      <div class="flex items-center gap-2">
+        <p id="resultSummary" class="text-xs sm:text-sm text-[var(--muted-foreground)]">Menampilkan <strong class="text-[var(--foreground)] font-semibold">50</strong> dari 50 layout estetik</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="toggleGrainGlobal" type="button" class="text-xs px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">
+          Grain Film: <span id="grainGlobalLabel" class="font-medium text-[var(--foreground)]">Aktif</span>
+        </button>
+        <button id="resetFiltersBtn" type="button" class="hidden text-xs px-2.5 py-1 rounded-md border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">
+          Reset Filter
+        </button>
+      </div>
+    </div>
+
+    <!-- Gallery Grid -->
+    <section id="galleryGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5 sm:gap-4" aria-label="Galeri 50 layout Snapgram"></section>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden py-20 text-center">
+      <div class="w-12 h-12 mx-auto rounded-full bg-[var(--secondary)] flex items-center justify-center mb-3 text-[var(--muted-foreground)]">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+        </svg>
+      </div>
+      <p class="text-sm font-medium">Belum ada layout yang cocok</p>
+      <p class="text-xs text-[var(--muted-foreground)] mt-1">Coba kata kunci lain atau pilih kategori "Semua".</p>
+      <button id="emptyResetBtn" type="button" class="mt-4 px-4 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium">Tampilkan Semua 50 Ide</button>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-[var(--border)] mt-10 py-6 px-4 text-center text-xs text-[var(--muted-foreground)]">
+    <p>Snapgram Studio — Berjalan 100% lokal di browser tanpa mengirim foto keluar perangkat.</p>
+    <p class="mt-1">Tip: Klik salah satu kartu untuk mengedit teks, mengganti foto dari galeri, menyesuaikan palet, lalu unduh PNG resolusi Instagram Story (1080×1920).</p>
+  </footer>
+
+  <!-- Interactive Editor Modal -->
+  <div id="editorModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/65 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+    <div class="modal-anim w-full max-w-5xl max-h-[94vh] bg-[var(--card)] border border-[var(--border)] rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+      <!-- Modal Top Bar -->
+      <div class="flex items-center justify-between gap-3 px-4 sm:px-5 py-3 border-b border-[var(--border)] shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="editorBadge" class="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] shrink-0">#01</span>
+          <div class="min-w-0">
+            <h2 id="editorTitle" class="text-sm sm:text-base font-semibold truncate">Majalah Kinfolk</h2>
+            <p id="editorCat" class="text-xs text-[var(--muted-foreground)] truncate">Minimalis &amp; Editorial</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="prevLayoutBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] text-xs hover:bg-[var(--secondary)] transition" title="Layout sebelumnya (←)">← Prev</button>
+          <button id="nextLayoutBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] text-xs hover:bg-[var(--secondary)] transition" title="Layout berikutnya (→)">Next →</button>
+          <button id="editorFavBtn" type="button" class="p-1.5 rounded-lg border border-[var(--border)] hover:bg-[var(--secondary)] transition" title="Simpan ke favorit">
+            <svg id="editorFavIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+          </button>
+          <button id="closeModalBtn" type="button" class="p-1.5 rounded-lg border border-[var(--border)] hover:bg-[var(--secondary)] transition" title="Tutup (Esc)">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="flex-1 overflow-y-auto md:overflow-hidden grid grid-cols-1 md:grid-cols-12">
+        <!-- Preview Stage -->
+        <div class="md:col-span-5 lg:col-span-5 bg-[var(--content)] p-3.5 sm:p-5 flex flex-col items-center justify-center border-b md:border-b-0 md:border-r border-[var(--border)]">
+          <div class="editor-stage">
+            <div class="relative rounded-2xl overflow-hidden shadow-xl border border-[var(--border)] bg-black">
+              <div id="editorPreviewMount" class="relative w-full" style="aspect-ratio: 9 / 16;"></div>
+              <!-- Optional Instagram Safe Area Overlay -->
+              <div id="igSafeOverlay" class="hidden ig-safe-overlay absolute inset-0 flex flex-col justify-between p-3 text-white">
+                <div class="space-y-2">
+                  <div class="flex gap-1">
+                    <div class="h-0.5 flex-1 bg-white/90 rounded-full"></div>
+                    <div class="h-0.5 flex-1 bg-white/35 rounded-full"></div>
+                    <div class="h-0.5 flex-1 bg-white/35 rounded-full"></div>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                      <div class="w-6 h-6 rounded-full bg-white/35 border border-white/80"></div>
+                      <span id="safeHandleText" class="text-xs font-medium drop-shadow">@akunmu</span>
+                      <span class="text-xs opacity-80 drop-shadow">2j</span>
+                    </div>
+                    <span class="text-xs opacity-90 drop-shadow">•••</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 pb-1">
+                  <div class="flex-1 rounded-full border border-white/75 bg-black/35 backdrop-blur-sm px-3 py-1.5 text-xs text-white/90">Kirim pesan</div>
+                  <span class="text-sm drop-shadow">♡</span>
+                  <span class="text-sm drop-shadow">↗</span>
+                </div>
+              </div>
+            </div>
+            <div class="mt-2.5 flex items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+              <span>9:16 • 1080×1920</span>
+              <label class="flex items-center gap-1.5 cursor-pointer select-none whitespace-nowrap">
+                <input id="safeAreaToggle" type="checkbox" class="accent-[var(--primary)]" />
+                <span>Panduan UI IG</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Controls Panel -->
+        <div class="md:col-span-7 lg:col-span-7 p-4 sm:p-5 space-y-5 md:overflow-y-auto">
+          <!-- Concept & Tip -->
+          <div class="p-3.5 rounded-xl bg-[var(--secondary)]/60 border border-[var(--border)] space-y-1.5">
+            <p id="editorDesc" class="text-xs sm:text-sm leading-relaxed"></p>
+            <p class="text-xs text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">Tips Estetik:</strong> <span id="editorTip"></span></p>
+          </div>
+
+          <!-- Palette Selector -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Palet Warna</label>
+              <span id="editorPaletteName" class="text-xs text-[var(--muted-foreground)]"></span>
+            </div>
+            <div id="editorPaletteGrid" class="grid grid-cols-3 sm:grid-cols-6 gap-2"></div>
+          </div>
+
+          <!-- Photo Upload Slots -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Foto &amp; Ilustrasi</label>
+              <button id="clearPhotosBtn" type="button" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] underline-offset-2 hover:underline">Reset ilustrasi bawaan</button>
+            </div>
+            <div id="photoSlotsContainer" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+            <div class="flex flex-wrap items-center gap-1.5 pt-1">
+              <span class="text-xs text-[var(--muted-foreground)] mr-1">Filter:</span>
+              <div id="photoFilterBar" class="flex flex-wrap gap-1.5"></div>
+            </div>
+          </div>
+
+          <!-- Editable Text Fields -->
+          <div class="space-y-3">
+            <label class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)] block">Edit Teks</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="inputTitle" class="text-xs text-[var(--muted-foreground)] block mb-1">Judul Utama</label>
+                <input id="inputTitle" type="text" class="w-full px-3 py-1.5 rounded-lg text-xs sm:text-sm bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
+              </div>
+              <div>
+                <label for="inputDate" class="text-xs text-[var(--muted-foreground)] block mb-1">Tanggal / Label</label>
+                <input id="inputDate" type="text" class="w-full px-3 py-1.5 rounded-lg text-xs sm:text-sm bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
+              </div>
+            </div>
+            <div>
+              <label for="inputSubtitle" class="text-xs text-[var(--muted-foreground)] block mb-1">Caption / Kutipan / Subjudul</label>
+              <textarea id="inputSubtitle" rows="2" class="w-full px-3 py-1.5 rounded-lg text-xs sm:text-sm bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] resize-none"></textarea>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="inputMeta" class="text-xs text-[var(--muted-foreground)] block mb-1">Lokasi / Info Tambahan</label>
+                <input id="inputMeta" type="text" class="w-full px-3 py-1.5 rounded-lg text-xs sm:text-sm bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
+              </div>
+              <div>
+                <label for="inputHandle" class="text-xs text-[var(--muted-foreground)] block mb-1">Username / Handle</label>
+                <input id="inputHandle" type="text" class="w-full px-3 py-1.5 rounded-lg text-xs sm:text-sm bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" placeholder="@akunmu" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Extra Options -->
+          <div class="flex flex-wrap items-center gap-4 pt-1 border-t border-[var(--border)]">
+            <label class="flex items-center gap-2 text-xs cursor-pointer select-none">
+              <input id="editorGrainToggle" type="checkbox" class="accent-[var(--primary)]" />
+              <span>Tekstur Grain Film</span>
+            </label>
+            <label class="flex items-center gap-2 text-xs cursor-pointer select-none">
+              <input id="editorStampToggle" type="checkbox" class="accent-[var(--primary)]" />
+              <span>Cap Tanggal Oranye Retro</span>
+            </label>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap gap-2.5 pt-2">
+            <button id="exportPngBtn" type="button" class="flex-1 min-w-[160px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-semibold shadow hover:opacity-92 transition">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Simpan PNG (1080×1920)</span>
+            </button>
+            <button id="exportSvgBtn" type="button" class="px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--card)] text-xs sm:text-sm font-medium hover:bg-[var(--secondary)] transition">
+              Unduh SVG
+            </button>
+            <button id="copyCaptionBtn" type="button" class="px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--card)] text-xs sm:text-sm font-medium hover:bg-[var(--secondary)] transition">
+              Salin Caption
+            </button>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] -mt-2">
+            Ide caption: <span id="editorCaptionPreview" class="italic"></span>
+          </p>
+          <p class="text-xs text-[var(--muted-foreground)] -mt-2">
+            Pengguna iPhone/iPad: tombol <strong>Simpan PNG</strong> akan membuka gambar siap simpan — tekan &amp; tahan gambar lalu pilih <strong>Simpan ke Foto</strong>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Save / iOS Gallery Preview Modal -->
+  <div id="saveModal" class="hidden fixed inset-0 z-[55] flex items-center justify-center p-3 sm:p-5 bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="saveModalTitle">
+    <div class="modal-anim w-full max-w-sm bg-[var(--card)] border border-[var(--border)] rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-[var(--border)] shrink-0">
+        <div>
+          <h3 id="saveModalTitle" class="text-sm font-semibold">Simpan ke Galeri (Foto)</h3>
+          <p class="text-xs text-[var(--muted-foreground)]">PNG siap pakai • 1080×1920 px</p>
+        </div>
+        <button id="closeSaveModalBtn" type="button" class="p-1.5 rounded-lg border border-[var(--border)] hover:bg-[var(--secondary)] transition" title="Tutup">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="p-4 flex flex-col items-center gap-3 overflow-y-auto">
+        <div class="w-full max-w-[240px] rounded-xl overflow-hidden border border-[var(--border)] shadow-lg bg-black" style="aspect-ratio: 9 / 16;">
+          <img id="savePreviewImg" alt="Hasil PNG Snapgram siap disimpan" class="w-full h-full block object-contain" />
+        </div>
+        <p class="text-xs text-center text-[var(--muted-foreground)] leading-relaxed">
+          <strong class="text-[var(--foreground)]">iPhone / iPad:</strong> tekan &amp; tahan gambar di atas → pilih <strong class="text-[var(--foreground)]">Simpan ke Foto</strong> (atau ketuk tombol Bagikan di bawah).
+        </p>
+        <div class="w-full flex flex-col gap-2">
+          <button id="shareNativeBtn" type="button" class="hidden w-full py-2.5 px-4 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-semibold shadow hover:opacity-92 transition">
+            Bagikan / Simpan ke Foto
+          </button>
+          <button id="directDownloadBtn" type="button" class="w-full py-2 px-4 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs font-medium hover:bg-[var(--secondary)] transition">
+            Unduh File (.png)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2 rounded-full bg-[var(--foreground)] text-[var(--background)] text-xs font-medium shadow-lg toast-anim"></div>
+
+  <script>
+    /* =====================================================================
+       SNAPGRAM STUDIO — 50 IDE LAYOUT ESTETIK (9:16)
+       Seluruh pratinjau dirender dalam SVG murni (viewBox 0 0 360 640)
+       sehingga tajam di semua ukuran & ekspor PNG 1080×1920 identik 1:1.
+    ===================================================================== */
+
+    const CATEGORIES = [
+      { id: "semua", label: "Semua" },
+      { id: "minimalis", label: "Minimalis" },
+      { id: "film", label: "Film & Retro" },
+      { id: "kolase", label: "Kolase & Grid" },
+      { id: "jurnal", label: "Jurnal & Kutipan" },
+      { id: "musik", label: "Musik & Mood" },
+      { id: "daily", label: "Daily & Lifestyle" },
+      { id: "travel", label: "Travel & Recap" },
+      { id: "gelap", label: "Gelap & Modern" },
+    ];
+
+    const CAT_LABELS = Object.fromEntries(CATEGORIES.map(c => [c.id, c.label]));
+
+    const PALETTES = {
+      cream: {
+        name: "Krem Hangat",
+        bg: "#F5EFE6",
+        surface: "#FFFDF9",
+        ink: "#2C241E",
+        muted: "#7D6E61",
+        accent: "#B5845E",
+        soft: "#E7DCCB",
+        line: "#D7C9B6",
+        dark: "#1F1A16",
+      },
+      espresso: {
+        name: "Espresso Film",
+        bg: "#EDE2D5",
+        surface: "#FAF4EC",
+        ink: "#281C14",
+        muted: "#6B5749",
+        accent: "#8A4F2F",
+        soft: "#DBCAB7",
+        line: "#CBB59F",
+        dark: "#1D140E",
+      },
+      sage: {
+        name: "Sage Botanical",
+        bg: "#EBF0E8",
+        surface: "#F9FBF7",
+        ink: "#222F25",
+        muted: "#607063",
+        accent: "#5A7A60",
+        soft: "#D4DFD0",
+        line: "#C0CEC0",
+        dark: "#1A241C",
+      },
+      blush: {
+        name: "Blush Pastel",
+        bg: "#F7ECEC",
+        surface: "#FFF9F9",
+        ink: "#382528",
+        muted: "#84686C",
+        accent: "#B5737B",
+        soft: "#ECD7D8",
+        line: "#DDC2C4",
+        dark: "#26191B",
+      },
+      ocean: {
+        name: "Kabut Laut",
+        bg: "#E8EFF4",
+        surface: "#F6FAFC",
+        ink: "#1E2D38",
+        muted: "#587081",
+        accent: "#497391",
+        soft: "#D0DEE8",
+        line: "#B8CBD8",
+        dark: "#131F28",
+      },
+      noir: {
+        name: "Noir Malam",
+        bg: "#161614",
+        surface: "#21201D",
+        ink: "#F2EDE4",
+        muted: "#A39B8F",
+        accent: "#CCA87A",
+        soft: "#2D2C28",
+        line: "#3E3C36",
+        dark: "#0E0E0C",
+      },
+    };
+
+    const PHOTO_FILTERS = [
+      { id: "none", label: "Asli" },
+      { id: "warm", label: "Warm Film" },
+      { id: "golden", label: "Golden Hour" },
+      { id: "fade", label: "Soft Fade" },
+      { id: "bw", label: "B&W Noir" },
+      { id: "cool", label: "Cool Mist" },
+    ];
+
+    const SCENE_LIST = ["coffee", "sunset", "botanical", "mountain", "twilight", "desk", "matcha", "clouds"];
+
+    const SCENE_LABELS = {
+      coffee: "Kopi Pagi",
+      sunset: "Senja Laut",
+      botanical: "Daun & Jendela",
+      mountain: "Bukit Berkabut",
+      twilight: "Senja Kota",
+      desk: "Meja Baca",
+      matcha: "Matcha Pagi",
+      clouds: "Langit Awan",
+    };
+
+    const FONT_SERIF = "Georgia, 'Times New Roman', serif";
+    const FONT_SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif";
+    const FONT_MONO = "'Courier New', Courier, monospace";
+
+    /* ------------------- 50 LAYOUT DEFINITIONS ------------------- */
+    const LAYOUTS = [
+      // 1. Minimalis & Editorial (7)
+      {
+        id: "L01", num: "01", name: "Majalah Kinfolk", category: "minimalis", render: "editorial",
+        defaultPalette: "cream", scenes: ["coffee"], slots: 1,
+        defaultTitle: "QUIET MORNING", defaultSubtitle: "Pelan-pelan saja, pagi ini milikmu sepenuhnya.",
+        defaultDate: "ISSUE NO. 12 • DES 2026", defaultMeta: "JAKARTA SELATAN",
+        desc: "Margin krem lega dengan judul serif di atas dan bingkai potret rapi ala majalah independen.",
+        tip: "Gunakan foto dengan pencahayaan jendela lembut dan ruang kosong (negative space) di bagian atas.",
+        caption: "pelan-pelan menikmati pagi yang tenang. #slowliving",
+        tags: "majalah editorial kinfolk minimalist bersih putih krem kopi"
+      },
+      {
+        id: "L02", num: "02", name: "Soft Vignette Arch", category: "minimalis", render: "arch",
+        defaultPalette: "sage", scenes: ["botanical"], slots: 1,
+        defaultTitle: "Breathe Slowly", defaultSubtitle: "Di antara sibuknya hari, beri ruang untuk jeda.",
+        defaultDate: "28 . 12 . 2026", defaultMeta: "SUNDAY NOTE",
+        desc: "Bingkai lengkungan katedral (arch) lembut dengan tipografi tengah yang seimbang dan garis emas kusam.",
+        tip: "Cocok untuk foto kafe, sudut kamar, bunga, atau potret setengah badan.",
+        caption: "hal-hal kecil yang bikin hati ikut tenang.",
+        tags: "arch lengkung aesthetic sage botanical minimalist"
+      },
+      {
+        id: "L03", num: "03", name: "White Gallery Margin", category: "minimalis", render: "gallery",
+        defaultPalette: "cream", scenes: ["desk"], slots: 1,
+        defaultTitle: "Still Life at 08:14", defaultSubtitle: "Buku terbuka, secangkir hangat, dan suara pagi.",
+        defaultDate: "2026", defaultMeta: "EXHIBITION • ROOM 04",
+        desc: "Tampilan pameran galeri seni dengan bingkai tipis 1px dan label kurator minimalis di bagian bawah.",
+        tip: "Foto flatlay atau sudut dinding polos akan terlihat sangat elegan dalam bingkai museum ini.",
+        caption: "arsip kecil dari sudut meja pagi ini.",
+        tags: "gallery museum pameran bersih art minimalis"
+      },
+      {
+        id: "L04", num: "04", name: "Editorial Split 50/50", category: "minimalis", render: "split_h",
+        defaultPalette: "espresso", scenes: ["sunset"], slots: 1,
+        defaultTitle: "golden hour\nnotes.", defaultSubtitle: "Langit sore selalu tahu cara menutup hari dengan lembut.",
+        defaultDate: "VOL. 04", defaultMeta: "17:48 WIB",
+        desc: "Pembagian layar horizontal simetris: blok tipografi editorial di atas dan foto penuh di bawah.",
+        tip: "Pilih foto dengan warna dominan senada dengan palet agar transisi atas-bawah menyatu.",
+        caption: "langit sore hari ini terlalu bagus untuk dilewatkan.",
+        tags: "split dua bagian editorial minimalis sunset"
+      },
+      {
+        id: "L05", num: "05", name: "Minimal Left Accent", category: "minimalis", render: "left_bar",
+        defaultPalette: "ocean", scenes: ["mountain"], slots: 1,
+        defaultTitle: "Higher Ground", defaultSubtitle: "Jauh dari bising, dekat dengan langit.",
+        defaultDate: "DES 2026", defaultMeta: "BANDUNG UTARA • 1.240 MDPL",
+        desc: "Foto vertikal dengan bilah teks sempit di sisi kiri memuat lokasi dan tanggal secara vertikal.",
+        tip: "Ideal untuk foto perjalanan, arsitektur, atau langit luas dengan komposisi bersih.",
+        caption: "udara dingin dan pikiran yang lebih jernih.",
+        tags: "vertikal kiri minimalis travel gunung bersih"
+      },
+      {
+        id: "L06", num: "06", name: "Paper Card Floating", category: "minimalis", render: "floating_card",
+        defaultPalette: "blush", scenes: ["matcha"], slots: 1,
+        defaultTitle: "little treats", defaultSubtitle: "Menghargai diri sendiri dimulai dari cangkir kecil ini.",
+        defaultDate: "MONDAY", defaultMeta: "MATCHA & PAUSE",
+        desc: "Kartu putih mengambang berbayang halus di atas latar pastel lembut dengan sudut membulat rapi.",
+        tip: "Pakai foto makanan/minuman dengan tone pastel agar terasa ringan dan segar.",
+        caption: "self-reward sederhana sebelum mulai aktivitas.",
+        tags: "card floating pastel lembut matcha kafe"
+      },
+      {
+        id: "L07", num: "07", name: "Dual Editorial Overlap", category: "minimalis", render: "overlap_two",
+        defaultPalette: "cream", scenes: ["botanical", "coffee"], slots: 2,
+        defaultTitle: "Two Moments", defaultSubtitle: "Sinar matahari dan aroma kopi pagi yang sama.",
+        defaultDate: "NO. 07", defaultMeta: "WEEKEND EDIT",
+        desc: "Dua bingkai foto saling menumpuk diagonal dengan garis tepi tebal dan aksen kurva tipis.",
+        tip: "Padukan satu foto detail (close-up) dengan satu foto suasana (wide shot).",
+        caption: "dua potongan pagi favorit minggu ini.",
+        tags: "overlap tumpuk dua foto editorial minimalis"
+      },
+
+      // 2. Film, Retro & Analog (7)
+      {
+        id: "L08", num: "08", name: "Polaroid Klasik", category: "film", render: "polaroid",
+        defaultPalette: "cream", scenes: ["sunset"], slots: 1,
+        defaultTitle: "sore itu,", defaultSubtitle: "tertawa sampai lupa waktu.",
+        defaultDate: "28 Des '26", defaultMeta: "ANALOG MEMORIES",
+        desc: "Bingkai polaroid miring alami di atas tekstur kertas hangat dengan ruang catatan bawah lebar.",
+        tip: "Tambahkan 2–4 kata pendek saja di bagian bawah agar tetap terasa seperti tulisan tangan asli.",
+        caption: "simpan dulu di sini sebelum lupa rasanya.",
+        tags: "polaroid retro klasik miring film kenangan"
+      },
+      {
+        id: "L09", num: "09", name: "Dual Polaroid Stack", category: "film", render: "polaroid_dual",
+        defaultPalette: "espresso", scenes: ["coffee", "desk"], slots: 2,
+        defaultTitle: "Weekend Archive", defaultSubtitle: "dua momen kecil dari meja sudut.",
+        defaultDate: "DES 2026", defaultMeta: "SHOT ON 400",
+        desc: "Dua cetakan polaroid miring berlawanan arah yang direkatkan selotip kertas transparan (washi tape).",
+        tip: "Gunakan foto dengan nuansa warna hangat serupa supaya terlihat diambil dari satu hari yang sama.",
+        caption: "recap singkat akhir pekan yang hangat.",
+        tags: "polaroid dua washi tape selotip retro analog"
+      },
+      {
+        id: "L10", num: "10", name: "35mm Film Strip", category: "film", render: "film_strip",
+        defaultPalette: "noir", scenes: ["twilight", "sunset", "mountain"], slots: 3,
+        defaultTitle: "ROLL #24", defaultSubtitle: "tiga frame dari perjalanan pulang.",
+        defaultDate: "KODAK 400", defaultMeta: "EXP 01A–03A",
+        desc: "Pita film 35mm hitam klasik lengkap dengan lubang sprocket di kedua sisi dan penomoran eksposur.",
+        tip: "Sangat cocok untuk bercerita secara berurutan (berangkat → puncak momen → pulang).",
+        caption: "tiga potongan dari roll film bulan ini.",
+        tags: "film 35mm strip analog kodak retro tiga foto"
+      },
+      {
+        id: "L11", num: "11", name: "Kodak Contact Sheet", category: "film", render: "contact_sheet",
+        defaultPalette: "noir", scenes: ["coffee", "botanical", "desk", "matcha"], slots: 4,
+        defaultTitle: "CONTACT SHEET 012", defaultSubtitle: "Selected frames — December archive",
+        defaultDate: "ISO 400", defaultMeta: "FRAME 19–22",
+        desc: "Lembar kontak laboratorium film dengan penanda sudut, nomor frame oranye, dan latar gelap pekat.",
+        tip: "Aktifkan filter Warm Film atau B&W Noir untuk nuansa kamar gelap yang autentik.",
+        caption: "arsip pilihan sebelum tahun berganti.",
+        tags: "contact sheet analog lab film dump 4 foto"
+      },
+      {
+        id: "L12", num: "12", name: "Disposable Camera Date", category: "film", render: "camera_hud",
+        defaultPalette: "noir", scenes: ["twilight"], slots: 1,
+        defaultTitle: "RAW MOMENT", defaultSubtitle: "tanpa pose berlebihan, apa adanya.",
+        defaultDate: "'26 12 28", defaultMeta: "1/125 • F2.8 • ISO 800",
+        desc: "Antarmuka viewfinder kamera saku analog dengan titik fokus, indikator baterai, dan cap tanggal oranye.",
+        tip: "Cocok untuk foto malam ber-flash, jalanan kota, atau candid bareng teman.",
+        caption: "tertangkap kamera sekali pakai.",
+        tags: "kamera viewfinder disposable rec retro analog"
+      },
+      {
+        id: "L13", num: "13", name: "Super 8 Cinema", category: "film", render: "super8",
+        defaultPalette: "noir", scenes: ["mountain"], slots: 1,
+        defaultTitle: "SCENE 09 — DUSK", defaultSubtitle: "\"dan di sanalah semuanya terasa lebih tenang.\"",
+        defaultDate: "SUPER 8 • 18FPS", defaultMeta: "ACT II",
+        desc: "Jendela film rounded-corner sinematik di layar hitam dengan subtitle kuning pucat ala film indie.",
+        tip: "Tulis satu kalimat monolog pendek dalam tanda kutip agar terasa seperti potongan adegan film.",
+        caption: "seperti cuplikan film yang diputar pelan.",
+        tags: "super 8 bioskop cinema subtitle film gelap"
+      },
+      {
+        id: "L14", num: "14", name: "Vintage Postcard", category: "film", render: "postcard",
+        defaultPalette: "cream", scenes: ["clouds"], slots: 1,
+        defaultTitle: "Wish You Were Here", defaultSubtitle: "Dari tempat kecil dengan langit yang ramah.",
+        defaultDate: "POST • 2026", defaultMeta: "TO: FUTURE ME",
+        desc: "Kartu pos klasik lengkap dengan perangko berlubang, stempel pos melingkar, dan garis alamat retro.",
+        tip: "Bagus untuk mengirim salam liburan, update traveling, atau catatan manis untuk diri sendiri.",
+        caption: "kartu pos kecil dari hari ini.",
+        tags: "postcard kartu pos perangko vintage travel retro"
+      },
+
+      // 3. Kolase & Grid (7)
+      {
+        id: "L15", num: "15", name: "Grid 2×2 Clean", category: "kolase", render: "grid_2x2",
+        defaultPalette: "cream", scenes: ["coffee", "botanical", "desk", "matcha"], slots: 4,
+        defaultTitle: "Four Little Things", defaultSubtitle: "Rangkuman singkat akhir minggu.",
+        defaultDate: "DESEMBER 2026", defaultMeta: "DAILY GRID",
+        desc: "Empat kotak simetris dengan jarak bersih dan tipografi tipis terpusat di atas bingkai.",
+        tip: "Pastikan warna keempat foto saling nyambung agar tidak terasa ramai.",
+        caption: "empat hal sederhana yang bikin hari ini utuh.",
+        tags: "grid 2x2 empat foto kolase rapi bersih"
+      },
+      {
+        id: "L16", num: "16", name: "Asymmetric Triptych", category: "kolase", render: "triptych",
+        defaultPalette: "sage", scenes: ["sunset", "coffee", "botanical"], slots: 3,
+        defaultTitle: "Morning to Dusk", defaultSubtitle: "Satu hari dalam tiga suasana.",
+        defaultDate: "DAY 362", defaultMeta: "TRIPTYCH",
+        desc: "Satu foto utama besar di atas (hero) yang diimbangi dua foto kecil sejajar di bawahnya.",
+        tip: "Letakkan foto paling menarik di panel atas, dan dua foto detail pendukung di bawah.",
+        caption: "cerita satu hari dalam tiga bingkai.",
+        tags: "triptych tiga foto kolase asimetris"
+      },
+      {
+        id: "L17", num: "17", name: "Moodboard 3×2", category: "kolase", render: "moodboard",
+        defaultPalette: "espresso", scenes: ["coffee", "desk", "botanical", "sunset", "matcha", "clouds"], slots: 4,
+        defaultTitle: "December Mood", defaultSubtitle: "Hangat, pelan, dan penuh rasa syukur.",
+        defaultDate: "PALETTE STUDY", defaultMeta: "MOODBOARD",
+        desc: "Moodboard terkurasi dengan 4 slot foto + 2 panel tipografi/warna serta 5 titik palet warna di bawah.",
+        tip: "Cocok untuk rangkuman visual bulanan, inspirasi outfit, atau tema proyek baru.",
+        caption: "vibe & warna yang sedang kusuka akhir-akhir ini.",
+        tags: "moodboard kolase palet warna estetika bulan"
+      },
+      {
+        id: "L18", num: "18", name: "Vertical Triple Split", category: "kolase", render: "triple_v",
+        defaultPalette: "ocean", scenes: ["clouds", "mountain", "sunset"], slots: 3,
+        defaultTitle: "Three Perspectives", defaultSubtitle: "langit yang berubah pelan.",
+        defaultDate: "16:30 — 18:10", defaultMeta: "SEQUENCE",
+        desc: "Tiga kolom tinggi berdampingan penuh untuk menangkap gradasi waktu, langit, atau gerakan.",
+        tip: "Pakai tiga foto berturut-turut dari tempat yang sama untuk efek transisi sinematik.",
+        caption: "menunggu langit berganti warna.",
+        tags: "kolom tiga vertikal split kolase gradasi"
+      },
+      {
+        id: "L19", num: "19", name: "Torn Paper Collage", category: "kolase", render: "torn_collage",
+        defaultPalette: "cream", scenes: ["desk", "coffee"], slots: 2,
+        defaultTitle: "cut & paste", defaultSubtitle: "kepingan memori yang disatukan kembali.",
+        defaultDate: "SCRAP #05", defaultMeta: "PAPER CUT",
+        desc: "Dua foto dipisahkan potongan kertas sobek organik (torn edge) lengkap dengan selotip aksen.",
+        tip: "Berpadu cantik dengan foto bernuansa kertas, buku, kafe, atau jalan-jalan santai.",
+        caption: "fragmen kecil dari minggu lalu.",
+        tags: "torn paper sobekan kertas kolase scrapbook"
+      },
+      {
+        id: "L20", num: "20", name: "Photo Dump Freeform", category: "kolase", render: "photo_dump",
+        defaultPalette: "blush", scenes: ["matcha", "botanical", "clouds", "coffee"], slots: 4,
+        defaultTitle: "dump.", defaultSubtitle: "hal-hal random yang bikin tersenyum.",
+        defaultDate: "DEC '26", defaultMeta: "01—04",
+        desc: "Empat foto tersebar dinamis ala scrapbook dengan penomoran kecil 01–04 dan bintang tipis.",
+        tip: "Jangan terlalu rapi—justru variasi ukuran foto menciptakan kesan spontan yang hidup.",
+        caption: "random dump sebelum lupa di galeri.",
+        tags: "photo dump kolase scrapbook bintang bebas"
+      },
+      {
+        id: "L21", num: "21", name: "Checkered Grid & Note", category: "kolase", render: "checkered",
+        defaultPalette: "sage", scenes: ["botanical", "matcha", "desk"], slots: 3,
+        defaultTitle: "Notes & Frames", defaultSubtitle: "Tetap lembut pada diri sendiri hari ini.",
+        defaultDate: "28 DES", defaultMeta: "DAILY CHECK",
+        desc: "Grid 2×2 selang-seling berisi tiga foto dan satu kartu warna solid khusus untuk catatan singkat.",
+        tip: "Pakai kotak catatan untuk menulis pesan kunci, tanggal, atau kata penyemangat.",
+        caption: "pengingat kecil untuk hari yang sibuk.",
+        tags: "checkered kotak grid catatan 3 foto"
+      },
+
+      // 4. Jurnal, Kutipan & Tipografi (7)
+      {
+        id: "L22", num: "22", name: "Notes App Minimal", category: "jurnal", render: "notes_app",
+        defaultPalette: "cream", scenes: [], slots: 0,
+        defaultTitle: "Catatan Syukur Hari Ini", defaultSubtitle: "Bangun tanpa terburu-buru\nKopi hangat pas di lidah\nObrolan ringan dengan teman lama",
+        defaultDate: "28 Des 2026 • 08:14", defaultMeta: "FOLDER: JURNAL KECIL",
+        desc: "Tampilan aplikasi catatan bersih bernuansa hangat dengan ceklis otomatis dari setiap baris teks.",
+        tip: "Pisahkan poin dengan baris baru (Enter) di kolom Subjudul untuk membuat daftar otomatis.",
+        caption: "menyimpan hal-hal sederhana di catatan harian.",
+        tags: "notes catatan jurnal syukur list minimalis"
+      },
+      {
+        id: "L23", num: "23", name: "Big Serif Quote", category: "jurnal", render: "big_quote",
+        defaultPalette: "espresso", scenes: [], slots: 0,
+        defaultTitle: "Tenang itu bukan berarti tanpa badai, tapi tetap utuh di tengahnya.",
+        defaultSubtitle: "— Catatan Malam",
+        defaultDate: "QUOTE OF THE DAY", defaultMeta: "CHAPTER XII",
+        desc: "Tipografi serif besar berjarak lega dengan tanda kutip artistik tipis di atas latar hangat.",
+        tip: "Jaga kutipan tetap di bawah 16 kata agar mudah dibaca sekali lihat di Snapgram.",
+        caption: "satu kalimat yang sedang sering kuingat.",
+        tags: "quote kutipan serif tipografi jurnal puisi"
+      },
+      {
+        id: "L24", num: "24", name: "Typewriter Diary", category: "jurnal", render: "typewriter",
+        defaultPalette: "cream", scenes: [], slots: 0,
+        defaultTitle: "Entri #042 — Hujan Sore", defaultSubtitle: "Hujan turun pelan sore ini. Tidak ada rencana besar, hanya jendela setengah terbuka dan aroma tanah basah yang selalu berhasil meredakan riuh di kepala.",
+        defaultDate: "MON, 28 DEC 2026", defaultMeta: "TYPEWRITER LOG",
+        desc: "Kertas buku harian bergaris margin tipis dengan huruf monospace klasik ala mesin tik.",
+        tip: "Sangat pas untuk curhat estetis, refleksi akhir bulan, atau penggalan cerita pendek.",
+        caption: "menulis pelan saat hujan turun.",
+        tags: "typewriter mesin tik diary jurnal monospace"
+      },
+      {
+        id: "L25", num: "25", name: "Dictionary Definition", category: "jurnal", render: "dictionary",
+        defaultPalette: "sage", scenes: [], slots: 0,
+        defaultTitle: "pulang", defaultSubtitle: "Bukan selalu soal tempat, melainkan rasa aman saat berhenti berpura-pura kuat.",
+        defaultDate: "/ˈpu.laŋ/ • verba", defaultMeta: "KAMUS RASA",
+        desc: "Layout definisi kamus puitis lengkap dengan lafal fonetik, kelas kata, dan garis pembatas tipis.",
+        tip: "Isi kolom Tanggal dengan pelafalan fonetik atau kelas kata seperti 'nomina' atau 'adjektiva'.",
+        caption: "definisi kecil menurut versi hari ini.",
+        tags: "dictionary kamus definisi kata estetik puisi"
+      },
+      {
+        id: "L26", num: "26", name: "Daily Affirmation Pill", category: "jurnal", render: "affirmation",
+        defaultPalette: "blush", scenes: [], slots: 0,
+        defaultTitle: "Aku boleh melangkah pelan dan tetap sampai.",
+        defaultSubtitle: "Tarik napas 4 detik • tahan • hembuskan perlahan.",
+        defaultDate: "AFIRMASI PAGI", defaultMeta: "MIND & CALM",
+        desc: "Kartu aura matahari terbit lembut dengan lingkaran penanda napas dan kalimat afirmasi di tengah.",
+        tip: "Cocok diunggah pagi hari atau awal minggu sebagai pengingat lembut untuk pengikutmu.",
+        caption: "afirmasi kecil sebelum mulai hari.",
+        tags: "afirmasi motivasi pagi aura lembut tenang"
+      },
+      {
+        id: "L27", num: "27", name: "Letter Envelope", category: "jurnal", render: "envelope",
+        defaultPalette: "cream", scenes: [], slots: 0,
+        defaultTitle: "Untuk diriku nanti,", defaultSubtitle: "Terima kasih sudah bertahan sejauh ini. Semoga hal-hal baik datang tepat pada waktunya.",
+        defaultDate: "TERSEGEL • 2026", defaultMeta: "DARI: DESEMBER",
+        desc: "Ilustrasi amplop kertas cokelat muda terbuka berisi kartu surat pendek dengan segel lilin bulat.",
+        tip: "Pas untuk pesan terima kasih, ulang tahun teman, atau surat tutup tahun.",
+        caption: "sepucuk surat pendek sebelum tahun baru.",
+        tags: "surat amplop wax seal lilin pesan romantis"
+      },
+      {
+        id: "L28", num: "28", name: "Newspaper Clipping", category: "jurnal", render: "newspaper",
+        defaultPalette: "cream", scenes: ["desk"], slots: 1,
+        defaultTitle: "THE SUNDAY TIMES", defaultSubtitle: "Hari ini resmi dinyatakan sebagai waktu terbaik untuk istirahat tanpa rasa bersalah.",
+        defaultDate: "EDISI 28 DES 2026", defaultMeta: "HARGA: 1 CANGKIR KOPI",
+        desc: "Potongan koran klasik bergaya vintage dengan masthead ganda, foto monokrom, dan dua kolom teks.",
+        tip: "Gunakan filter B&W Noir pada fotomu agar makin menyerupai cetak surat kabar klasik.",
+        caption: "berita utama akhir pekan ini.",
+        tags: "koran newspaper vintage editorial hitam putih"
+      },
+
+      // 5. Musik, Audio & Mood (5)
+      {
+        id: "L29", num: "29", name: "Now Playing Glass", category: "musik", render: "now_playing",
+        defaultPalette: "noir", scenes: ["twilight"], slots: 1,
+        defaultTitle: "Hujan di Desember", defaultSubtitle: "Monolog Senja • Album Malam",
+        defaultDate: "01:42 / 03:54", defaultMeta: "NOW PLAYING",
+        desc: "Pemutar musik bergaya glassmorphism di atas latar atmosferik dengan cover persegi dan progress bar.",
+        tip: "Ganti foto dengan cover album atau foto suasana saat kamu memutar lagu tersebut.",
+        caption: "lagu yang sedang diputar berulang hari ini.",
+        tags: "musik spotify now playing lagu glass player"
+      },
+      {
+        id: "L30", num: "30", name: "Vinyl Record Spin", category: "musik", render: "vinyl",
+        defaultPalette: "espresso", scenes: ["sunset"], slots: 1,
+        defaultTitle: "Side A — Sunset", defaultSubtitle: "Soundtrack sempurna untuk perjalanan pulang sore ini.",
+        defaultDate: "33 RPM • 1978", defaultMeta: "VINYL EDITION",
+        desc: "Piringan hitam bergaris halus mengintip dari balik sleeve album persegi dengan label emas hangat.",
+        tip: "Sangat serasi dengan foto bernuansa retro, senja, atau playlist santai.",
+        caption: "memutar sisi A sore ini.",
+        tags: "vinyl piringan hitam musik retro album"
+      },
+      {
+        id: "L31", num: "31", name: "Cassette Tape Retro", category: "musik", render: "cassette",
+        defaultPalette: "cream", scenes: [], slots: 0,
+        defaultTitle: "mixtape buat kamu.", defaultSubtitle: "Lagu-lagu lembut buat menemani malam panjang.",
+        defaultDate: "SIDE A • 60 MIN", defaultMeta: "REC • DES '26",
+        desc: "Ilustrasi kaset pita analog lengkap dengan label tulisan tangan, dua gulungan pita, dan detail sekrup.",
+        tip: "Isi judul seperti nama playlist pribadimu lalu tambahkan tautan stiker musik di Instagram.",
+        caption: "rekomendasi mixtape minggu ini.",
+        tags: "kaset cassette mixtape retro musik playlist"
+      },
+      {
+        id: "L32", num: "32", name: "Lyric Card Overlay", category: "musik", render: "lyric_card",
+        defaultPalette: "noir", scenes: ["clouds"], slots: 1,
+        defaultTitle: "\"Kita tak perlu tergesa, semua indah ada waktunya.\"", defaultSubtitle: "Lirik Pilihan • Playlist Tenang",
+        defaultDate: "02:18", defaultMeta: "LYRIC CARD",
+        desc: "Foto atmosferik penuh dengan kartu lirik semi-transparan elegan di sepertiga bagian bawah.",
+        tip: "Pilih foto langit malam, jalanan sepi, atau hujan di kaca mobil.",
+        caption: "potongan lirik yang tepat di waktu yang tepat.",
+        tags: "lirik lyric lagu musik kartu quote"
+      },
+      {
+        id: "L33", num: "33", name: "Soundwave Voice Note", category: "musik", render: "voice_note",
+        defaultPalette: "ocean", scenes: [], slots: 0,
+        defaultTitle: "Pesan suara untuk hari ini", defaultSubtitle: "\"Jangan lupa minum air, dan jangan terlalu keras pada dirimu sendiri.\"",
+        defaultDate: "0:24", defaultMeta: "VOICE NOTE • 09:10",
+        desc: "Kartu pesan suara estetik dengan gelombang audio (waveform), tombol play bulat, dan kutipan transkrip.",
+        tip: "Bisa dipakai untuk kutipan manis, pengingat kesehatan, atau teaser podcast.",
+        caption: "kalau ini pesan suara, mungkin isinya begini.",
+        tags: "voice note pesan suara waveform audio musik"
+      },
+
+      // 6. Coffee, Daily & Lifestyle (6)
+      {
+        id: "L34", num: "34", name: "Coffee Shop Receipt", category: "daily", render: "receipt",
+        defaultPalette: "cream", scenes: [], slots: 0,
+        defaultTitle: "KOPI SUDUT", defaultSubtitle: "Iced Latte Oat\nButter Croissant\nGood Conversation\nSlow Morning",
+        defaultDate: "28/12/2026  08:42", defaultMeta: "TOTAL: BAHAGIA",
+        desc: "Struk belanja kafe bergerigi di bagian bawah lengkap dengan daftar baris otomatis dan barcode.",
+        tip: "Tulis tiap item di baris baru pada kolom Subjudul untuk membuat daftar struk lucu & estetik.",
+        caption: "transaksi terbaik pagi ini.",
+        tags: "struk receipt kopi kafe lifestyle barcode"
+      },
+      {
+        id: "L35", num: "35", name: "Daily Routine Timeline", category: "daily", render: "timeline",
+        defaultPalette: "sage", scenes: ["coffee", "desk", "matcha"], slots: 3,
+        defaultTitle: "A Day in Frames", defaultSubtitle: "08:00 Kopi hangat\n13:00 Baca buku sebentar\n16:30 Matcha & istirahat",
+        defaultDate: "MONDAY LOG", defaultMeta: "DAILY TIMELINE",
+        desc: "Garis waktu vertikal menghubungkan tiga thumbnail foto bulat dengan keterangan jam aktivitas.",
+        tip: "Cocok untuk vlog mini harian tanpa harus membuat video panjang.",
+        caption: "jejak kecil sepanjang hari ini.",
+        tags: "timeline jadwal harian routine daily 3 foto"
+      },
+      {
+        id: "L36", num: "36", name: "Current Vibe Check", category: "daily", render: "vibe_check",
+        defaultPalette: "espresso", scenes: ["coffee"], slots: 1,
+        defaultTitle: "currently.", defaultSubtitle: "Reading: Novel tipis\nDrinking: Kopi susu hangat\nFeeling: Tenang & lega\nListening: Jazz akustik",
+        defaultDate: "DESEMBER 2026", defaultMeta: "STATUS CHECK",
+        desc: "Empat baris status 'currently' rapi di atas dipadukan foto sudut meja hangat di bagian bawah.",
+        tip: "Gunakan format Label: Isi pada tiap baris agar tampil sejajar seperti template majalah.",
+        caption: "update singkat suasana minggu ini.",
+        tags: "currently vibe check status daily kopi buku"
+      },
+      {
+        id: "L37", num: "37", name: "Morning Window Shadow", category: "daily", render: "window_shadow",
+        defaultPalette: "cream", scenes: ["botanical"], slots: 1,
+        defaultTitle: "08:14", defaultSubtitle: "Selamat pagi. Semoga hari ini terasa lebih ringan dari kemarin.",
+        defaultDate: "MONDAY • DEC 28", defaultMeta: "MORNING LIGHT",
+        desc: "Foto penuh dengan efek bayangan jendela halus, angka jam besar tipis, dan sapaan hangat.",
+        tip: "Foto dinding dengan cahaya matahari pagi atau cangkir kopi sangat cocok dengan jam besar.",
+        caption: "sinar pagi pertama yang menyapa meja.",
+        tags: "pagi morning jam shadow jendela daily"
+      },
+      {
+        id: "L38", num: "38", name: "Skincare / Flatlay Tag", category: "daily", render: "flatlay_tag",
+        defaultPalette: "blush", scenes: ["matcha"], slots: 1,
+        defaultTitle: "Today's Essentials", defaultSubtitle: "Favorit yang selalu ada di dalam tas.",
+        defaultDate: "FLATLAY 04", defaultMeta: "01. DRINK • 02. CALM",
+        desc: "Foto barang harian dilengkapi dua penanda pin titik halus (callout tags) mengarah ke objek.",
+        tip: "Gunakan untuk rekomendasi skincare, menu kafe, OOTD, atau isi tas (what's in my bag).",
+        caption: "dua benda kecil yang lagi sering dipakai.",
+        tags: "flatlay tag pin skincare ootd rekomendasi"
+      },
+      {
+        id: "L39", num: "39", name: "Aesthetic Checklist", category: "daily", render: "checklist",
+        defaultPalette: "sage", scenes: ["desk"], slots: 1,
+        defaultTitle: "Weekend To-Do", defaultSubtitle: "Tidur sedikit lebih lama\nMerapikan meja kerja\nJalan sore tanpa tujuan\nMakan makanan favorit",
+        defaultDate: "SATURDAY", defaultMeta: "2 / 4 SELESAI",
+        desc: "Daftar ceklis santai bernuansa hijau lembut dipadukan foto kecil di bagian sudut atas.",
+        tip: "Cocok buat ajak followers ikut mengisi atau sekadar berbagi rencana akhir pekan.",
+        caption: "agenda santai tanpa beban minggu ini.",
+        tags: "checklist todo daftar weekend rencana daily"
+      },
+
+      // 7. Travel, Event & Recap (6)
+      {
+        id: "L40", num: "40", name: "Boarding Pass Trip", category: "travel", render: "boarding_pass",
+        defaultPalette: "ocean", scenes: ["clouds"], slots: 1,
+        defaultTitle: "CGK → DPS", defaultSubtitle: "Satu perjalanan pendek untuk mengisi ulang energi.",
+        defaultDate: "28 DES 2026", defaultMeta: "GATE 04 • SEAT 12A",
+        desc: "Kartu boarding pass penerbangan modern dengan foto jendela pesawat, rute, gate, dan barcode.",
+        tip: "Ubah Judul menjadi kode kota asal → tujuan (contoh: SUB → YIA atau JKT → TYO).",
+        caption: "waktunya melihat langit dari sisi lain.",
+        tags: "boarding pass tiket pesawat travel liburan"
+      },
+      {
+        id: "L41", num: "41", name: "Monthly Recap Calendar", category: "travel", render: "calendar",
+        defaultPalette: "cream", scenes: ["mountain"], slots: 1,
+        defaultTitle: "December Recap", defaultSubtitle: "Satu bulan penuh cerita kecil yang layak diingat.",
+        defaultDate: "DESEMBER 2026", defaultMeta: "HIGHLIGHT: 28 DES",
+        desc: "Foto utama di atas diikuti grid kalender bulanan bersih dengan penanda lingkaran pada tanggal favorit.",
+        tip: "Ideal sebagai foto penutup bulan atau penanda hari spesial (ulang tahun/liburan).",
+        caption: "selamat tinggal desember, terima kasih ceritanya.",
+        tags: "kalender recap bulan december monthly"
+      },
+      {
+        id: "L42", num: "42", name: "Location Stamp Hero", category: "travel", render: "location_stamp",
+        defaultPalette: "espresso", scenes: ["mountain"], slots: 1,
+        defaultTitle: "Kintamani, Bali", defaultSubtitle: "Kabut pagi turun tepat sebelum kopi pertama habis.",
+        defaultDate: "8.24° S, 115.37° E", defaultMeta: "STAMPED • 2026",
+        desc: "Foto lanskap megah dengan stempel paspor melingkar di pojok kanan atas dan koordinat tipis.",
+        tip: "Tambahkan koordinat atau ketinggian lokasi di kolom Tanggal untuk sentuhan editorial.",
+        caption: "menemukan tenang di balik kabut pagi.",
+        tags: "stempel paspor lokasi travel koordinat bali"
+      },
+      {
+        id: "L43", num: "43", name: "Weekend Ticket Stub", category: "travel", render: "ticket_stub",
+        defaultPalette: "blush", scenes: ["sunset"], slots: 1,
+        defaultTitle: "GOLDEN EVENING", defaultSubtitle: "Berlaku untuk satu senja tanpa gangguan.",
+        defaultDate: "ADMIT ONE", defaultMeta: "ROW A • SEAT 08",
+        desc: "Potongan tiket konser/bioskop klasik berlekuk setengah lingkaran di sisi kiri dan kanan.",
+        tip: "Bagus untuk kenangan nonton film, konser, pameran seni, atau kencan sore.",
+        caption: "tiket masuk menuju sore yang menyenangkan.",
+        tags: "tiket konser bioskop stub travel event"
+      },
+      {
+        id: "L44", num: "44", name: "Map Pin Diary", category: "travel", render: "map_pin",
+        defaultPalette: "sage", scenes: ["botanical", "coffee"], slots: 2,
+        defaultTitle: "Sunday Route", defaultSubtitle: "Taman Kota → Kedai Kopi → Toko Buku",
+        defaultDate: "3 STOPS • 4.2 KM", defaultMeta: "WALKING DIARY",
+        desc: "Jalur garis putus-putus menghubungkan tiga titik singgah dengan dua foto kenangan di sampingnya.",
+        tip: "Tulis 3 tempat yang kamu kunjungi berurutan dengan tanda panah (→) di kolom Subjudul.",
+        caption: "rute jalan kaki favorit minggu ini.",
+        tags: "map rute pin perjalanan travel diary jalan"
+      },
+      {
+        id: "L45", num: "45", name: "Seasonal Dump Cover", category: "travel", render: "season_cover",
+        defaultPalette: "cream", scenes: ["clouds"], slots: 1,
+        defaultTitle: "DECEMBER", defaultSubtitle: "Kumpulan cerita manis sebelum lembar baru dibuka.",
+        defaultDate: "12", defaultMeta: "CHAPTER TWELVE • 2026",
+        desc: "Cover reel/story dump dengan angka bulan raksasa samar di belakang dan pita foto horizontal.",
+        tip: "Isi kolom Tanggal dengan angka bulan (01–12) untuk dipakai ulang sepanjang tahun!",
+        caption: "cover album kenangan bulan ini.",
+        tags: "cover dump bulan recap 12 angka besar"
+      },
+
+      // 8. Gelap, Malam & Modern (5)
+      {
+        id: "L46", num: "46", name: "Midnight Noir Frame", category: "gelap", render: "noir_frame",
+        defaultPalette: "noir", scenes: ["twilight"], slots: 1,
+        defaultTitle: "AFTER HOURS", defaultSubtitle: "Kota mulai sunyi, pikiran justru makin jujur.",
+        defaultDate: "23:45 WIB", defaultMeta: "MIDNIGHT SERIES",
+        desc: "Latar arang matte dengan bingkai foto super tipis dan tipografi putih gading berjarak lebar.",
+        tip: "Padukan dengan lampu jalan malam, bayangan, atau potret kontras rendah.",
+        caption: "suasana tengah malam yang selalu jujur.",
+        tags: "noir gelap malam midnight frame elegan"
+      },
+      {
+        id: "L47", num: "47", name: "Lockscreen Aesthetic", category: "gelap", render: "lockscreen",
+        defaultPalette: "noir", scenes: ["twilight"], slots: 1,
+        defaultTitle: "21:14", defaultSubtitle: "Sudah makan malam belum? Jangan begadang ya.",
+        defaultDate: "Senin, 28 Desember", defaultMeta: "Pesan Baru • barusan",
+        desc: "Tampilan layar kunci modern dengan jam tipis raksasa dan satu gelembung notifikasi manis.",
+        tip: "Sangat populer untuk share foto pemandangan jadi wallpaper atau curhat lucu.",
+        caption: "notifikasi kecil yang bikin senyum.",
+        tags: "lockscreen jam notifikasi wallpaper gelap"
+      },
+      {
+        id: "L48", num: "48", name: "Sunset Aura Gradient", category: "gelap", render: "aura",
+        defaultPalette: "blush", scenes: [], slots: 0,
+        defaultTitle: "soft & unbothered.", defaultSubtitle: "energi minggu ini: tenang, hangat, fokus.",
+        defaultDate: "AURA • 09", defaultMeta: "MOOD SPECTRUM",
+        desc: "Gradien aura berlapis lembut dengan pendar cahaya lingkaran di tengah tanpa distraksi.",
+        tip: "Ubah palet warna di samping untuk mendapatkan nuansa aura senja, laut, atau malam.",
+        caption: "aura yang sedang kurasakan akhir-akhir ini.",
+        tags: "aura gradient warna lembut modern estetik"
+      },
+      {
+        id: "L49", num: "49", name: "Chat Bubble Confession", category: "gelap", render: "chat_bubble",
+        defaultPalette: "noir", scenes: ["twilight"], slots: 1,
+        defaultTitle: "Lagi mikirin apa malam ini?", defaultSubtitle: "Cuma bersyukur aja, hari ini ternyata nggak seberat itu.",
+        defaultDate: "22:08 • Dibaca", defaultMeta: "CHAT LOG",
+        desc: "Dua gelembung percakapan minimalis melayang di atas foto redup bernuansa malam.",
+        tip: "Judul menjadi pesan kiri (pertanyaan), Subjudul menjadi balasan kanan.",
+        caption: "percakapan singkat sebelum tidur.",
+        tags: "chat bubble pesan imessage romantis gelap"
+      },
+      {
+        id: "L50", num: "50", name: "Cinema Credits End", category: "gelap", render: "credits",
+        defaultPalette: "noir", scenes: [], slots: 0,
+        defaultTitle: "THE END", defaultSubtitle: "Terima kasih sudah hadir di episode hari ini.",
+        defaultDate: "2026", defaultMeta: "DIRECTED BY: DIRIMU",
+        desc: "Penutup ala credit film layar lebar di latar hitam pekat dengan susunan rata tengah elegan.",
+        tip: "Ideal sebagai slide terakhir Snapgram harian, tutup liburan, atau refleksi akhir tahun.",
+        caption: "dan berakhirlah cerita hari ini.",
+        tags: "credits film penutup end gelap sinematik"
+      },
+    ];
+
+    /* ------------------- STATE ------------------- */
+    const STORAGE_FAV = "snapgram_studio_favs_v1";
+    const STORAGE_DRAFT = "snapgram_studio_drafts_v1";
+
+    let state = {
+      category: "semua",
+      search: "",
+      onlyFavs: false,
+      globalPalette: null, // null = gunakan default tiap layout
+      globalGrain: true,
+      favorites: loadJSON(STORAGE_FAV, []),
+      drafts: loadJSON(STORAGE_DRAFT, {}), // per-layout text/palette/filter overrides (tanpa base64 foto agar ringan)
+      photos: {}, // runtime { [layoutId]: [dataUrl | null, ...] }
+      activeId: null,
+      safeArea: false,
+      stampOverride: {},
+    };
+
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch { return fallback; }
+    }
+    function saveJSON(key, value) {
+      try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
+    }
+
+    function getDraft(layout) {
+      const saved = state.drafts[layout.id] || {};
+      return {
+        title: saved.title !== undefined ? saved.title : layout.defaultTitle,
+        subtitle: saved.subtitle !== undefined ? saved.subtitle : layout.defaultSubtitle,
+        date: saved.date !== undefined ? saved.date : layout.defaultDate,
+        meta: saved.meta !== undefined ? saved.meta : layout.defaultMeta,
+        handle: saved.handle !== undefined ? saved.handle : "@akunmu",
+        palette: saved.palette || layout.defaultPalette,
+        filter: saved.filter || "none",
+      };
+    }
+
+    function setDraft(layoutId, patch) {
+      state.drafts[layoutId] = { ...(state.drafts[layoutId] || {}), ...patch };
+      saveJSON(STORAGE_DRAFT, state.drafts);
+    }
+
+    /* ------------------- SVG HELPERS ------------------- */
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function wrapLines(text, maxChars, maxLines = 4) {
+      const rawLines = String(text ?? "").split(/\n/);
+      const out = [];
+      for (const raw of rawLines) {
+        const words = raw.trim().split(/\s+/).filter(Boolean);
+        if (!words.length) continue;
+        let line = "";
+        for (const w of words) {
+          if (!line) {
+            line = w;
+          } else if ((line + " " + w).length <= maxChars) {
+            line += " " + w;
+          } else {
+            out.push(line);
+            if (out.length >= maxLines) return out;
+            line = w;
+          }
+        }
+        if (line && out.length < maxLines) out.push(line);
+        if (out.length >= maxLines) return out;
+      }
+      return out;
+    }
+
+    function renderLines(lines, x, y, lineHeight, attrs = "") {
+      if (!lines.length) return "";
+      return `<text x="${x}" y="${y}" ${attrs}>${lines.map((l, i) =>
+        `<tspan x="${x}" dy="${i === 0 ? 0 : lineHeight}">${esc(l)}</tspan>`
+      ).join("")}</text>`;
+    }
+
+    function getPhotoFilterDefs(uid, filterId) {
+      if (!filterId || filterId === "none") return "";
+      const matrices = {
+        warm: "1.08 0 0 0 0.03  0 1.02 0 0 0.01  0 0 0.86 0 -0.02  0 0 0 1 0",
+        golden: "1.14 0.06 0 0 0.04  0.04 1.04 0 0 0.02  0 0 0.78 0 -0.03  0 0 0 1 0",
+        fade: "0.88 0.05 0.02 0 0.07  0.03 0.88 0.03 0 0.06  0.02 0.04 0.86 0 0.07  0 0 0 1 0",
+        bw: "0.31 0.57 0.12 0 0.02  0.31 0.57 0.12 0 0.02  0.31 0.57 0.12 0 0.02  0 0 0 1 0",
+        cool: "0.91 0 0.04 0 -0.01  0 0.99 0.05 0 0.01  0.03 0.05 1.12 0 0.03  0 0 0 1 0",
+      };
+      const m = matrices[filterId];
+      if (!m) return "";
+      return `<filter id="${uid}-pf" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${m}"/></filter>`;
+    }
+
+    /* Scenic built-in editorial illustrations (zero external images!) */
+    function renderSceneArt(scene, uid, x, y, w, h) {
+      const s = Math.max(w, h);
+      const id = `${uid}-sc-${scene}-${Math.round(x)}-${Math.round(y)}`;
+      switch (scene) {
+        case "coffee":
+          return `
+            <defs>
+              <linearGradient id="${id}-bg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#D8C2A8"/><stop offset="55%" stop-color="#B79270"/><stop offset="100%" stop-color="#76553E"/>
+              </linearGradient>
+              <radialGradient id="${id}-sun" cx="25%" cy="20%" r="75%">
+                <stop offset="0%" stop-color="#FFF4DF" stop-opacity="0.72"/><stop offset="100%" stop-color="#FFF4DF" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${id}-bg)"/>
+            <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${id}-sun)"/>
+            <polygon points="${x},${y + h * 0.15} ${x + w * 0.65},${y} ${x + w * 0.85},${y + h * 0.42} ${x},${y + h * 0.58}" fill="#FFF5E4" opacity="0.18"/>
+            <ellipse cx="${x + w * 0.53}" cy="${y + h * 0.63}" rx="${w * 0.28}" ry="${w * 0.14}" fill="#4A3222" opacity="0.28"/>
+            <circle cx="${x + w * 0.5}" cy="${y + h * 0.57}" r="${Math.min(w, h) * 0.26}" fill="#F6EFE5"/>
+            <circle cx="${x + w * 0.5}" cy="${y + h * 0.57}" r="${Math.min(w, h) * 0.2}" fill="#7C5234"/>
+            <path d="M ${x + w * 0.44} ${y + h * 0.57} Q ${x + w * 0.5} ${y + h * 0.49} ${x + w * 0.56} ${y + h * 0.57} Q ${x + w * 0.5} ${y + h * 0.63} ${x + w * 0.44} ${y + h * 0.57}" fill="#E9D8C3" opacity="0.82"/>
+            <circle cx="${x + w * 0.48}" cy="${y + h * 0.53}" r="${Math.min(w, h) * 0.032}" fill="#F5E9D9" opacity="0.8"/>
+            <rect x="${x + w * 0.68}" y="${y + h * 0.53}" width="${Math.min(w, h) * 0.08}" height="${Math.min(w, h) * 0.055}" rx="12" fill="none" stroke="#F6EFE5" stroke-width="${Math.max(4, s * 0.018)}"/>
+            <ellipse cx="${x + w * 0.2}" cy="${y + h * 0.84}" rx="${w * 0.22}" ry="${h * 0.06}" fill="#5A3E2B" opacity="0.22"/>
+            <path d="M ${x + w * 0.08} ${y + h * 0.8} Q ${x + w * 0.22} ${y + h * 0.68} ${x + w * 0.36} ${y + h * 0.8} Q ${x + w * 0.22} ${y + h * 0.87} ${x + w * 0.08} ${y + h * 0.8}" fill="#C7925E" opacity="0.9"/>
+          `;
+        case "sunset":
+          return `
+            <defs>
+              <linearGradient id="${id}-sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#4A5472"/><stop offset="32%" stop-color="#B07A82"/><stop offset="60%" stop-color="#E4A784"/><stop offset="76%" stop-color="#F6CFA1"/><stop offset="100%" stop-color="#3E495C"/>
+              </linearGradient>
+              <radialGradient id="${id}-orb" cx="50%" cy="62%" r="36%">
+                <stop offset="0%" stop-color="#FFF4DA"/><stop offset="45%" stop-color="#FFD09B" stop-opacity="0.72"/><stop offset="100%" stop-color="#FFD09B" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${id}-sky)"/>
+            <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${id}-orb)"/>
+            <circle cx="${x + w * 0.5}" cy="${y + h * 0.62}" r="${Math.min(w, h) * 0.13}" fill="#FFF1CE" opacity="0.92"/>
+            <path d="M ${x} ${y + h * 0.66} Q ${x + w * 0.24} ${y + h * 0.58} ${x + w * 0.45} ${y + h * 0.67} L ${x} ${y + h * 0.69} Z" fill="#3B3A49" opacity="0.72"/>
+            <rect x="${x}" y="${y + h * 0.67}" width="${w}" height="${h * 0.33}" fill="#3F4B5E" opacity="0.86"/>
+            <ellipse cx="${x + w * 0.5}" cy="${y + h * 0.72}" rx="${w * 0.18}" ry="${h * 0.015}" fill="#FFD8A8" opacity="0.65"/>
+            <ellipse cx="${x + w * 0.5}" cy="${y + h * 0.77}" rx="${w * 0.13}" ry="${h * 0.012}" fill="#FFC996" opacity="0.45"/>
+            <ellipse cx="${x + w * 0.5}" cy="${y + h * 0.83}" rx="${w * 0.09}" ry="${h * 0.01}" fill="#F8BA8E" opacity="0.32"/>
+            <ellipse cx="${x + w * 0.32}" cy="${y + h * 0.34}" rx="${w * 0.26}" ry="${h * 0.04}" fill="#F8D2BA" opacity="0.22"/>
+          `;
+        case "botanical":
+          return `
+            <defs>
+              <linearGradient id="${id}-wall" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#E6E1D5"/><stop offset="60%" stop-color="#C9CBBB"/><stop offset="100%" stop-color="#9CA695"/>
+              </linearGradient>
+              <linearGradient id="${id}-ray" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FFFDF4" stop-opacity="0.6"/><stop offset="100%" stop-color="#FFFDF4" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${id}-wall)"/>
+            <polygon points="${x + w * 0.12},${y} ${x + w * 0.62},${y} ${x + w * 0.95},${y + h * 0.7} ${x + w * 0.35},${y + h * 0.92}" fill="url(#${id}-ray)"/>
+            <g opacity="0.22" fill="#3B4A38">
+              <path d="M ${x + w * 0.68} ${y + h * 0.12} Q ${x + w * 0.52} ${y + h * 0.22} ${x + w * 0.58} ${y + h * 0.36} Q ${x + w * 0.74} ${y + h * 0.27} ${x + w * 0.68} ${y + h * 0.12} Z"/>
+              <path d="M ${x + w * 0.8} ${y + h * 0.3} Q ${x + w * 0.6} ${y + h * 0.35} ${x + w * 0.64} ${y + h * 0.5} Q ${x + w * 0.83} ${y + h * 0.44} ${x + w * 0.8} ${y + h * 0.3} Z"/>
+            </g>
+            <path d="M ${x + w * 0.38} ${y + h} Q ${x + w * 0.44} ${y + h * 0.58} ${x + w * 0.58} ${y + h * 0.18}" fill="none" stroke="#4D624B" stroke-width="${Math.max(2, w * 0.01)}" stroke-linecap="round"/>
+            <ellipse cx="${x + w * 0.43}" cy="${y + h * 0.58}" rx="${w * 0.12}" ry="${h * 0.055}" transform="rotate(-32 ${x + w * 0.43} ${y + h * 0.58})" fill="#647B61"/>
+            <ellipse cx="${x + w * 0.56}" cy="${y + h * 0.47}" rx="${w * 0.11}" ry="${h * 0.05}" transform="rotate(24 ${x + w * 0.56} ${y + h * 0.47})" fill="#556C52"/>
+            <ellipse cx="${x + w * 0.47}" cy="${y + h * 0.34}" rx="${w * 0.11}" ry="${h * 0.048}" transform="rotate(-28 ${x + w * 0.47} ${y + h * 0.34})" fill="#758D71"/>
+            <ellipse cx="${x + w * 0.61}" cy="${y + h * 0.25}" rx="${w * 0.09}" ry="${h * 0.042}" transform="rotate(18 ${x + w * 0.61} ${y + h * 0.25})" fill="#61785E"/>
+            <ellipse cx="${x + w * 0.57}" cy="${y + h * 0.14}" rx="${w * 0.06}" ry="${h * 0.045}" fill="#7C9477"/>
+          `;
+        case "mountain":
+          return `
+            <defs>
+              <linearGradient id="${id}-sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#8CA2B5"/><stop offset="48%" stop-color="#CED5D2"/><stop offset="100%" stop-color="#EBDCC9"/>
+              </linearGradient>
+            </defs>
+            <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${id}-sky)"/>
+            <circle cx="${x + w * 0.72}" cy="${y + h * 0.3}" r="${Math.min(w, h) * 0.11}" fill="#FFF7E8" opacity="0.82"/>
+            <path d="M ${x} ${y + h * 0.58} Q ${x + w * 0.26} ${y + h * 0.4} ${x + w * 0.54} ${y + h * 0.54} T ${x + w} ${y + h * 0.48} L ${x + w} ${y + h} L ${x} ${y + h} Z" fill="#8C9BA6" opacity="0.78"/>
+            <path d="M ${x} ${y + h * 0.68} Q ${x + w * 0.38} ${y + h * 0.5} ${x + w * 0.72} ${y + h * 0.64} T ${x + w} ${y + h * 0.6} L ${x + w} ${y + h} L ${x} ${y + h} Z" fill="#5D707D" opacity="0.88"/>
+            <path d="M ${x} ${y + h * 0.78} Q ${x + w * 0.28} ${y + h * 0.66} ${x + w * 0.62} ${y + h * 0.79} T ${x + w} ${y + h * 0.72} L ${x + w} ${y + h} L ${x} ${y + h} Z" fill="#354652"/>
+            <ellipse cx="${x + w * 0.35}" cy="${y + h * 0.61}" rx="${w * 0.45}" ry="${h * 0.04}" fill="#F6EFE6" opacity="0.3"/>
+          `;
+        case "twilight":
+          return `
+            <defs>
+              <linearGradient id="${id}-sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1A2233"/><stop offset="52%" stop-color="#353852"/><stop offset="82%" stop-color="#755D6E"/><stop offset="100%" stop-color="#C9927E"/>
+              </linearGradient>
+            </defs>
+            <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${id}-sky)"/>
+            <circle cx="${x + w * 0.22}" cy="${y + h * 0.18}" r="${Math.max(1.2, w * 0.008)}" fill="#FFF6DE" opacity="0.7"/>
+            <circle cx="${x + w * 0.74}" cy="${y + h * 0.14}" r="${Math.max(1.5, w * 0.01)}" fill="#FFF6DE" opacity="0.8"/>
+            <circle cx="${x + w * 0.56}" cy="${y + h * 0.26}" r="${Math.max(1, w * 0.006)}" fill="#FFF6DE" opacity="0.5"/>
+            <circle cx="${x + w * 0.28}" cy="${y + h * 0.74}" r="${Math.min(w, h) * 0.09}" fill="#F8C88A" opacity="0.22"/>
+            <circle cx="${x + w * 0.66}" cy="${y + h * 0.78}" r="${Math.min(w, h) * 0.12}" fill="#F4A57B" opacity="0.18"/>
+            <circle cx="${x + w * 0.48}" cy="${y + h * 0.85}" r="${Math.min(w, h) * 0.06}" fill="#FFE4B5" opacity="0.32"/>
+            <rect x="${x}" y="${y + h * 0.78}" width="${w * 0.18}" height="${h * 0.22}" fill="#141824"/>
+            <rect x="${x + w * 0.18}" y="${y + h * 0.68}" width="${w * 0.16}" height="${h * 0.32}" fill="#111520"/>
+            <rect x="${x + w * 0.34}" y="${y + h * 0.75}" width="${w * 0.2}" height="${h * 0.25}" fill="#171C2A"/>
+            <rect x="${x + w * 0.54}" y="${y + h * 0.62}" width="${w * 0.15}" height="${h * 0.38}" fill="#121622"/>
+            <rect x="${x + w * 0.69}" y="${y + h * 0.72}" width="${w * 0.31}" height="${h * 0.28}" fill="#161A26"/>
+            <rect x="${x + w * 0.58}" y="${y + h * 0.67}" width="${w * 0.02}" height="${h * 0.02}" fill="#FFD59A" opacity="0.8"/>
+            <rect x="${x + w * 0.62}" y="${y + h * 0.71}" width="${w * 0.02}" height="${h * 0.02}" fill="#FFD59A" opacity="0.6"/>
+            <rect x="${x + w * 0.23}" y="${y + h * 0.74}" width="${w * 0.02}" height="${h * 0.02}" fill="#FFE1B2" opacity="0.7"/>
+          `;
+        case "desk":
+          return `
+            <defs>
+              <linearGradient id="${id}-bg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#EDE4D7"/><stop offset="100%" stop-color="#C8B69F"/>
+              </linearGradient>
+            </defs>
+            <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${id}-bg)"/>
+            <polygon points="${x},${y} ${x + w * 0.52},${y} ${x + w * 0.2},${y + h} ${x},${y + h}" fill="#FFFBF2" opacity="0.34"/>
+            <rect x="${x + w * 0.18}" y="${y + h * 0.38}" width="${w * 0.62}" height="${h * 0.38}" rx="4" transform="rotate(-7 ${x + w * 0.49} ${y + h * 0.57})" fill="#FAF6EE" stroke="#B7A68F" stroke-width="1"/>
+            <line x1="${x + w * 0.49}" y1="${y + h * 0.39}" x2="${x + w * 0.49}" y2="${y + h * 0.75}" transform="rotate(-7 ${x + w * 0.49} ${y + h * 0.57})" stroke="#C7B8A4" stroke-width="2"/>
+            <line x1="${x + w * 0.25}" y1="${y + h * 0.47}" x2="${x + w * 0.43}" y2="${y + h * 0.47}" transform="rotate(-7 ${x + w * 0.49} ${y + h * 0.57})" stroke="#B9AA96" stroke-width="2"/>
+            <line x1="${x + w * 0.25}" y1="${y + h * 0.52}" x2="${x + w * 0.41}" y2="${y + h * 0.52}" transform="rotate(-7 ${x + w * 0.49} ${y + h * 0.57})" stroke="#C9BCA8" stroke-width="1.5"/>
+            <line x1="${x + w * 0.55}" y1="${y + h * 0.49}" x2="${x + w * 0.72}" y2="${y + h * 0.49}" transform="rotate(-7 ${x + w * 0.49} ${y + h * 0.57})" stroke="#C9BCA8" stroke-width="1.5"/>
+            <circle cx="${x + w * 0.74}" cy="${y + h * 0.25}" r="${Math.min(w, h) * 0.085}" fill="#DFD5C8" opacity="0.9"/>
+            <circle cx="${x + w * 0.74}" cy="${y + h * 0.25}" r="${Math.min(w, h) * 0.045}" fill="#FFF9F0"/>
+          `;
+        case "matcha":
+          return `
+            <defs>
+              <linearGradient id="${id}-bg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#E7EDE0"/><stop offset="100%" stop-color="#B9C8AE"/>
+              </linearGradient>
+              <linearGradient id="${id}-liq" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#6A8C58"/><stop offset="56%" stop-color="#9EB584"/><stop offset="76%" stop-color="#F2EFE4"/><stop offset="100%" stop-color="#E4DFCE"/>
+              </linearGradient>
+            </defs>
+            <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${id}-bg)"/>
+            <ellipse cx="${x + w * 0.5}" cy="${y + h * 0.77}" rx="${w * 0.22}" ry="${h * 0.038}" fill="#4A5D41" opacity="0.18"/>
+            <rect x="${x + w * 0.34}" y="${y + h * 0.36}" width="${w * 0.32}" height="${h * 0.4}" rx="${Math.min(w, h) * 0.035}" fill="url(#${id}-liq)" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="2"/>
+            <rect x="${x + w * 0.38}" y="${y + h * 0.42}" width="${w * 0.09}" height="${w * 0.09}" rx="4" transform="rotate(14 ${x + w * 0.42} ${y + h * 0.46})" fill="#FFFFFF" opacity="0.45"/>
+            <rect x="${x + w * 0.51}" y="${y + h * 0.44}" width="${w * 0.08}" height="${w * 0.08}" rx="4" transform="rotate(-10 ${x + w * 0.55} ${y + h * 0.48})" fill="#FFFFFF" opacity="0.35"/>
+            <line x1="${x + w * 0.56}" y1="${y + h * 0.5}" x2="${x + w * 0.67}" y2="${y + h * 0.2}" stroke="#C9A87D" stroke-width="${Math.max(3, w * 0.018)}" stroke-linecap="round"/>
+          `;
+        case "clouds":
+        default:
+          return `
+            <defs>
+              <linearGradient id="${id}-sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#87AAC6"/><stop offset="56%" stop-color="#BFD4E4"/><stop offset="100%" stop-color="#F2DFD4"/>
+              </linearGradient>
+            </defs>
+            <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${id}-sky)"/>
+            <ellipse cx="${x + w * 0.24}" cy="${y + h * 0.46}" rx="${w * 0.26}" ry="${h * 0.08}" fill="#FFF9F4" opacity="0.78"/>
+            <ellipse cx="${x + w * 0.44}" cy="${y + h * 0.42}" rx="${w * 0.24}" ry="${h * 0.09}" fill="#FFFFFF" opacity="0.88"/>
+            <ellipse cx="${x + w * 0.72}" cy="${y + h * 0.58}" rx="${w * 0.3}" ry="${h * 0.09}" fill="#FFF4EB" opacity="0.72"/>
+            <ellipse cx="${x + w * 0.58}" cy="${y + h * 0.72}" rx="${w * 0.4}" ry="${h * 0.11}" fill="#FBECE1" opacity="0.62"/>
+            <circle cx="${x + w * 0.76}" cy="${y + h * 0.22}" r="${Math.min(w, h) * 0.045}" fill="#FFF8E8" opacity="0.86"/>
+          `;
+      }
+    }
+
+    function photoSlot(ctx, slotIdx, x, y, w, h, rx = 0, extra = {}) {
+      const { uid, layout, photos, filterId } = ctx;
+      const clipId = `${uid}-clip-${slotIdx}-${Math.round(x)}-${Math.round(y)}`;
+      const customPath = extra.clipPath;
+      const userUrl = photos && photos[slotIdx];
+      const scene = layout.scenes[slotIdx % Math.max(1, layout.scenes.length)] || "coffee";
+      const filterAttr = filterId && filterId !== "none" ? `filter="url(#${uid}-pf)"` : "";
+      const clipShape = customPath
+        ? `<path d="${customPath}"/>`
+        : `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}"/>`;
+      const content = userUrl
+        ? `<image href="${userUrl}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice"/>`
+        : renderSceneArt(scene, uid, x, y, w, h);
+      return `
+        <defs><clipPath id="${clipId}">${clipShape}</clipPath></defs>
+        <g clip-path="url(#${clipId})" ${filterAttr}>${content}</g>
+        ${extra.overlay || ""}
+      `;
+    }
+
+    function tapeSVG(x, y, w, h, angle, color = "#E8DEC8") {
+      return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1.5" fill="${color}" opacity="0.78" transform="rotate(${angle} ${x + w / 2} ${y + h / 2})" stroke="#C9BAA0" stroke-opacity="0.4" stroke-width="0.6"/>`;
+    }
+
+    function barcodeSVG(x, y, w, h, color) {
+      const bars = [2,1,3,1,1,2,3,1,2,1,1,3,2,1,2,1,3,1,1,2,1,3,1,2];
+      const total = bars.reduce((a, b) => a + b + 1, 0);
+      const unit = w / total;
+      let cx = x;
+      let out = "";
+      bars.forEach((bw, idx) => {
+        if (idx % 2 === 0) {
+          out += `<rect x="${cx.toFixed(1)}" y="${y}" width="${(bw * unit).toFixed(1)}" height="${h}" fill="${color}"/>`;
+        }
+        cx += (bw + 1) * unit;
+      });
+      return out;
+    }
+
+    function stampSVG(cx, cy, r, line1, line2, color) {
+      return `
+        <g transform="rotate(-14 ${cx} ${cy})" opacity="0.88">
+          <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${color}" stroke-width="1.5"/>
+          <circle cx="${cx}" cy="${cy}" r="${r - 5}" fill="none" stroke="${color}" stroke-width="0.8" stroke-dasharray="3 2"/>
+          <text x="${cx}" y="${cy - 2}" text-anchor="middle" fill="${color}" font-family="${FONT_MONO}" font-size="7.5" font-weight="700" letter-spacing="1.2">${esc(line1)}</text>
+          <line x1="${cx - r + 10}" y1="${cy + 3}" x2="${cx + r - 10}" y2="${cy + 3}" stroke="${color}" stroke-width="0.7"/>
+          <text x="${cx}" y="${cy + 12}" text-anchor="middle" fill="${color}" font-family="${FONT_MONO}" font-size="6.5" letter-spacing="1">${esc(line2)}</text>
+        </g>
+      `;
+    }
+
+    function sparkIcon(cx, cy, r, color) {
+      return `<path d="M ${cx} ${cy - r} Q ${cx + r * 0.18} ${cy - r * 0.18} ${cx + r} ${cy} Q ${cx + r * 0.18} ${cy + r * 0.18} ${cx} ${cy + r} Q ${cx - r * 0.18} ${cy + r * 0.18} ${cx - r} ${cy} Q ${cx - r * 0.18} ${cy - r * 0.18} ${cx} ${cy - r} Z" fill="${color}"/>`;
+    }
+
+    function archPath(x, y, w, h) {
+      const r = w / 2;
+      return `M ${x} ${y + r} A ${r} ${r} 0 0 1 ${x + w} ${y + r} L ${x + w} ${y + h} L ${x} ${y + h} Z`;
+    }
+
+    function tornTopPath(x, y, w, h, amp = 8) {
+      const steps = 16;
+      let d = `M ${x} ${y + amp}`;
+      for (let i = 1; i <= steps; i++) {
+        const px = x + (w / steps) * i;
+        const py = y + ((i * 37) % 10) * (amp / 9);
+        d += ` L ${px.toFixed(1)} ${py.toFixed(1)}`;
+      }
+      d += ` L ${x + w} ${y + h} L ${x} ${y + h} Z`;
+      return d;
+    }
+
+    function sprocketsSVG(x, yStart, yEnd, count, holeColor) {
+      const gap = (yEnd - yStart) / count;
+      let out = "";
+      for (let i = 0; i < count; i++) {
+        out += `<rect x="${x}" y="${(yStart + i * gap).toFixed(1)}" width="11" height="16" rx="2.5" fill="${holeColor}" opacity="0.88"/>`;
+      }
+      return out;
+    }
+
+    /* ------------------- 50 TEMPLATE RENDERERS ------------------- */
+    function buildLayoutBody(ctx) {
+      const { layout, p, d } = ctx;
+      const t = d.title;
+      const sub = d.subtitle;
+      const dt = d.date;
+      const meta = d.meta;
+      const handle = d.handle || "@akunmu";
+
+      switch (layout.render) {
+        /* 01 — Majalah Kinfolk */
+        case "editorial":
+          return `
+            <rect width="360" height="640" fill="${p.bg}"/>
+            <text x="28" y="48" fill="${p.muted}" font-family="${FONT_MONO}" font-size="8.5" letter-spacing="1.8">${esc(dt)}</text>
+            <text x="332" y="48" text-anchor="end" fill="${p.muted}" font-family="${FONT_MONO}" font-size="8.5" letter-spacing="1.5">${esc(meta)}</text>
+            <line x1="28" y1="60" x2="332" y2="60" stroke="${p.line}" stroke-width="0.9"/>
+            ${renderLines(wrapLines(t, 16, 2), 180, 108, 34, `text-anchor="middle" fill="${p.ink}" font-family="${FONT_SERIF}" font-size="31" font-style="italic" letter-spacing="1"`)}
+            ${photoSlot(ctx, 0, 36, 152, 288, 354, 2)}
+            <rect x="36" y="152" width="288" height="354" rx="2" fill="none" stroke="${p.line}" stroke-width="0.8"/>
+            ${renderLines(wrapLines(sub, 38, 2), 180, 540, 17, `text-anchor="middle" fill="${p.ink}" font-family="${FONT_SERIF}" font-size="13" letter-spacing="0.3"`)}
+            <text x="180" y="600" text-anchor="middle" fill="${p.muted}" font-family="${FONT_SANS}" font-size="9" letter-spacing="1.4">${esc(handle)}</text>
+          `;
+
+        /* 02 — Soft Vignette Arch */
+        case "arch":
+          return `
+            <rect width="360" height="640" fill="${p.bg}"/>
+            <rect x="16" y="16" width="328" height="608" rx="4" fill="none" stroke="${p.accent}" stroke-opacity="0.35" stroke-width="1"/>
+            <text x="180" y="64" text-anchor="middle" fill="${p.muted}" font-family="${FONT_SANS}" font-size="9" letter-spacing="3">${esc(meta)}</text>
+            ${photoSlot(ctx, 0, 52, 92, 256, 362, 0, { clipPath: archPath(52, 92, 256, 362) })}
+            <path d="${archPath(46, 86, 268, 374)}" fill="none" stroke="${p.accent}" stroke-width="0.9" stroke-opacity="0.55"/>
+            ${renderLines(wrapLines(t, 18, 2), 180, 498, 28, `text-anchor="middle" fill="${p.ink}" font-family="${FONT_SERIF}" font-size="25" font-style="italic"`)}
+            <line x1="152" y1="518" x2="208" y2="518" stroke="${p.accent}" stroke-width="1"/>
+            ${renderLines(wrapLines(sub, 36, 2), 180, 540, 16, `text-anchor="middle" fill="${p.muted}" font-family="${FONT_SANS}" font-size="11.5"`)}
+            <text x="180" y="592" text-anchor="middle" fill="${p.accent}" font-family="${FONT_MONO}" font-size="9.5" letter-spacing="2.2">${esc(dt)}</text>
+          `;
+
+        /* 03 — White Gallery Margin */
+        case "gallery":
+          return `
+            <rect width="360" height="640" fill="${p.surface}"/>
+            <rect x="44" y="62" width="272" height="364" fill="#000" opacity="0.06"/>
+            ${photoSlot(ctx, 0, 38, 56, 272, 364, 0)}
+            <rect x="38" y="56" width="272" height="364" fill="none" stroke="${p.line}" stroke-width="1"/>
+            <line x1="38" y1="456" x2="310" y2="456" stroke="${p.line}" stroke-width="0.8"/>
+            <text x="38" y="484" fill="${p.ink}" font-family="${FONT_SERIF}" font-size="19">${esc(t.slice(0, 26))}</text>
+            ${renderLines(wrapLines(sub, 38, 2), 38, 510, 16, `fill="${p.muted}" font-family="${FONT_SANS}" font-size="11.5"`)}
+            <text x="38" y="582" fill="${p.muted}" font-family="${FONT_MONO}" font-size="8.5" letter-spacing="1.4">${esc(meta)}</text>
+            <text x="310" y="582" text-anchor="end" fill="${p.ink}" font-family="${FONT_MONO}" font-size="9">${esc(dt)}</text>
+          `;
+
+        /* 04 — Editorial Split 50/50 */
+        case "split_h":
+          return `
+            <rect width="360" height="640" fill="${p.bg}"/>
+            <text x="28" y="54" fill="${p.accent}" font-family="${FONT_MONO}" font-size="9" letter-spacing="2.2">${esc(dt)}</text>
+            <text x="332" y="54" text-anchor="end" fill="${p.muted}" font-family="${FONT_MONO}" font-size="9">${esc(meta)}</text>
+            ${renderLines(wrapLines(t, 15, 3), 28, 134, 42, `fill="${p.ink}" font-family="${FONT_SERIF}" font-size="38" font-style="italic"`)}
+            ${renderLines(wrapLines(sub, 36, 2), 28, 250, 18, `fill="${p.muted}" font-family="${FONT_SANS}" font-size="12.5"`)}
+            <line x1="28" y1="306" x2="112" y2="306" stroke="${p.accent}" stroke-width="1.5"/>
+            ${photoSlot(ctx, 0, 0, 326, 360, 314, 0)}
+            <rect x="20" y="596" width="120" height="24" rx="12" fill="#000" opacity="0.38"/>
+            <text x="80" y="612" text-anchor="middle" fill="#FFFFFF" font-family="${FONT_SANS}" font-size="9.5" letter-spacing="0.8">${esc(handle)}</text>
+          `;
+
+        /* 05 — Minimal Left Accent */
+        case "left_bar":
+          return `
+            <rect width="360" height="640" fill="${p.bg}"/>
+            <text x="24" y="340" fill="${p.muted}" font-family="${FONT_MONO}" font-size="8.5" letter-spacing="2.4" text-anchor="middle" transform="rotate(-90 24 340)">${esc(meta)}  •  ${esc(dt)}</text>
+            ${photoSlot(ctx, 0, 46, 40, 314, 480, 0)}
+            <text x="46" y="556" fill="${p.ink}" font-family="${FONT_SERIF}" font-size="26">${esc(t.slice(0, 22))}</text>
+            ${renderLines(wrapLines(sub, 38, 2), 46, 582, 16, `fill="${p.muted}" font-family="${FONT_SANS}" font-size="11.5"`)}
+            <circle cx="332" cy="548" r="4" fill="${p.accent}"/>
+          `;
+
+        /* 06 — Paper Card Floating */
+        case "floating_card":
+          return `
+            <defs>
+              <linearGradient id="${ctx.uid}-fcbg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="${p.bg}"/><stop offset="100%" stop-color="${p.soft}"/>
+              </linearGradient>
+            </defs>
+            <rect width="360" height="640" fill="url(#${ctx.uid}-fcbg)"/>
+            <circle cx="48" cy="110" r="95" fill="${p.accent}" opacity="0.14"/>
+            <circle cx="320" cy="540" r="110" fill="${p.accent}" opacity="0.12"/>
+            <rect x="34" y="92" width="296" height="456" rx="18" fill="#000" opacity="0.09"/>
+            <rect x="30" y="86" width="296" height="456" rx="18" fill="${p.surface}"/>
+            ${photoSlot(ctx, 0, 48, 104, 260, 290, 12)}
+            <text x="48" y="428" fill="${p.accent}" font-family="${FONT_MONO}" font-size="8.5" letter-spacing="1.8">${esc(dt)} • ${esc(meta)}</text>
+            <text x="48" y="460" fill="${p.ink}" font-family="${FONT_SERIF}" font-size="24" font-style="italic">${esc(t.slice(0, 22))}</text>
+            ${renderLines(wrapLines(sub, 34, 2), 48, 488, 16, `fill="${p.muted}" font-family="${FONT_SANS}" font-size="11.5"`)}
+            <text x="178" y="592" text-anchor="middle" fill="${p.muted}" font-family="${FONT_SANS}" font-size="9.5" letter-spacing="1.2">${esc(handle)}</text>
+          `;
+
+        /* 07 — Dual Editorial Overlap */
+        case "overlap_two":
+          return `
+            <rect width="360" height="640" fill="${p.bg}"/>
+            <path d="M 38 430 Q 12 240 245 120" fill="none" stroke="${p.accent}" stroke-width="1" stroke-dasharray="4 3" opacity="0.6"/>
+            <text x="32" y="64" fill="${p.muted}" font-family="${FONT_MONO}" font-size="9" letter-spacing="2">${esc(dt)} • ${esc(meta)}</text>
+            <text x="32" y="102" fill="${p.ink}" font-family="${FONT_SERIF}" font-size="30" font-style="italic">${esc(t.slice(0, 20))}</text>
+            <rect x="28" y="132" width="214" height="278" fill="${p.surface}"/>
+            ${photoSlot(ctx, 0, 34, 138, 202, 266, 0)}
+            <rect x="136" y="302" width="198" height="238" fill="#000" opacity="0.1"/>
+            <rect x="130" y="296" width="198" height="238" fill="${p.surface}"/>
+            ${photoSlot(ctx, 1, 136, 302, 186, 226, 0)}
+            ${renderLines(wrapLines(sub, 24, 3), 32, 466, 16, `fill="${p.muted}" font-family="${FONT_SANS}" font-size="11"`)}
+            <text x="32" y="592" fill="${p.accent}" font-family="${FONT_SANS}" font-size="9.5" letter-spacing="1">${esc(handle)}</text>
+          `;
+
+        /* 08 — Polaroid Klasik */
+        case "polaroid":
+          return `
+            <rect width="360" height="640" fill="${p.bg}"/>
+            <text x="180" y="62" text-anchor="middle" fill="${p.muted}" font-family="${FONT_MONO}" font-size="9" letter-spacing="2.4">${esc(meta)}</text>
+            <g transform="rotate(-3 180 324)">
+              <rect x="44" y="128" width="276" height="392" rx="3" fill="#000" opacity="0.14"/>
+              <rect x="40" y="122" width="276" height="392" rx="3" fill="#FFFEFA"/>
+              ${photoSlot(ctx, 0, 56, 138, 244, 286, 0)}
+              <text x="178" y="460" text-anchor="middle" fill="#2F2620" font-family="${FONT_SERIF}" font-size="22" font-style="italic">${esc(t.slice(0, 22))}</text>
+              <text x="178" y="484" text-anchor="middle" fill="#77685B" font-family="${FONT_SANS}" font-size="11">${esc(sub.slice(0, 34))}</text>
+              <text x="300" y="502" text-anchor="end" fill="#A08E7D" font-family="${FONT_MONO}" font-size="8.5">${esc(dt)}</text>
+            </g>
+            ${tapeSVG(138, 108, 76, 22, 4, p.soft)}
+            <text x="180" y="592" text-anchor="middle" fill="${p.muted}" font-family="${FONT_SANS}" font-size="9.5" letter-spacing="1.4">${esc(handle)}</text>
+          `;
+
+        /* 09 — Dual Polaroid Stack */
+        case "polaroid_dual":
+          return `
+            <rect width="360" height="640" fill="${p.bg}"/>
+            <text x="180" y="52" text-anchor="middle" fill="${p.ink}" font-family="${FONT_SERIF}" font-size="22" font-style="italic">${esc(t.slice(0, 24))}</text>
+            <text x="180" y="72" text-anchor="middle" fill="${p.muted}" font-family="${FONT_MONO}" font-size="8.5" letter-spacing="2">${esc(dt)} • ${esc(meta)}</text>
+            <g transform="rotate(-6 126 226)">
+              <rect x="40" y="114" width="182" height="232" rx="2" fill="#000" opacity="0.12"/>
+              <rect x="36" y="110" width="182" height="232" rx="2" fill="#FFFEFA"/>
+              ${photoSlot(ctx, 0, 48, 122, 158, 174, 0)}
+              <text x="127" y="324" text-anchor="middle" fill="#6F5F51" font-family="${FONT_SERIF}" font-size="11" font-style="italic">01. morning</text>
+            </g>
+            ${tapeSVG(98, 99, 62, 18, 6, p.soft)}
+            <g transform="rotate(5 232 422)">
+              <rect x="142" y="308" width="182" height="232" rx="2" fill="#000" opacity="0.13"/>
+              <rect x="138" y="304" width="182" height="232" rx="2" fill="#FFFEFA"/>
+              ${photoSlot(ctx, 1, 150, 316, 158, 174, 0)}
+              <text x="229" y="518" text-anchor="middle" fill="#6F5F51" font-family="${FONT_SERIF}" font-size="11" font-style="italic">02. paused</text>
+            </g>
+            ${tapeSVG(200, 294, 62, 18, -8, p.soft)}
+            ${renderLines(wrapLines(sub, 34, 2), 180, 586, 16, `text-anchor="middle" fill="${p.muted}" font-family="${FONT_SANS}" font-size="11"`)}
+          `;
+
+        /* 10 — 35mm Film Strip */
+        case "film_strip": {
+          const holeCol = p.bg.toLowerCase() === "#161614" ? "#413E38" : p.bg;
+          return `
+            <rect width="360" height="640" fill="${p.bg}"/>
+            <rect x="52" y="0" width="256" height="640" fill="#141312"/>
+            ${sprocketsSVG(61, 24, 616, 19, holeCol)}
+            ${sprocketsSVG(288, 24, 616, 19, holeCol)}
+            <text x="180" y="30" text-anchor="middle" fill="#D49449" font-family="${FONT_MONO}" font-size="9" letter-spacing="2.4">${esc(t)}  •  ${esc(dt)}</text>
+            ${photoSlot(ctx, 0, 86, 48, 188, 162, 3)}
+            <text x="88" y="223" fill="#D49449" font-family="${FONT_MONO}" font-size="7.5">01A</text>
+            ${photoSlot(ctx, 1, 86, 232, 188, 162, 3)}
+            <text x="88" y="407" fill="#D49449" font-family="${FONT_MONO}" font-size="7.5">02A</text>
+            ${photoSlot(ctx, 2, 86, 416, 188, 162, 3)}
+            <text x="88" y="591" fill="#D49449" font-family="${FONT_MONO}" font-size="7.5">03A</text>
+            <text x="180" y="616" text-anchor="middle" fill="#E9E2D7" font-family="${FONT_SERIF}" font-size="11" font-style="italic">${esc(sub.slice(0, 32))}</text>
+          `;
+        }
+
+        /* 11 — Kodak Contact Sheet */
+        case "contact_sheet":
+          return `
+            <rect width="360" height="640" fill="#111110"/>
+            <text x="26" y="46" fill="#E89D48" font-family="${FONT_MONO}" font-size="11" font-weight="700" letter-spacing="2">${esc(t.slice(0, 22))}</text>
+            <text x="334" y="46" text-anchor="end" fill="#9E978B" font-family="${FONT_MONO}" font-size="8.5">${esc(dt)}</text>
+            <line x1="26" y1="58" x2="334" y2="58" stroke="#36332E" stroke-width="1"/>
+            <text x="26" y="88" fill="#E89D48" font-family="${FONT_MONO}" font-size="8">19A</text>
+            ${photoSlot(ctx, 0, 26, 96, 148, 200, 0)}
+            <text x="186" y="88" fill="#E89D48" font-family="${FONT_MONO}" font-size="8">20A</text>
+            ${photoSlot(ctx, 1, 186, 96, 148, 200, 0)}
+            <text x="26" y="328" fill="#E89D48" font-family="${FONT_MONO}" font-size="8">21A</text>
+            ${photoSlot(ctx, 2, 26, 336, 148, 200, 0)}
+            <text x="186" y="328" fill="#E89D48" font-family="${FONT_MONO}" font-size="8">22A</text>
+            ${photoSlot(ctx, 3, 186, 336, 148, 200, 0)}
+            <line x1="26" y1="560" x2="334" y2="560" stroke="#36332E" stroke-width="1"/>
+            <text x="26" y="586" fill="#D8D0C5" font-family="${FONT_SERIF}" font-size="12" font-style="italic">${esc(sub.slice(0, 36))}</text>
+            <text x="26" y="608" fill="#8C857A" font-family="${FONT_MONO}" font-size="8.5" letter-spacing="1.4">${esc(meta)}  •  ${esc(handle)}</text>
+          `;
+
+        /* 12 — Disposable Camera Date */
+        case "camera_hud":
+          return `
+            ${photoSlot(ctx, 0, 0, 0, 360, 640, 0)}
+            <rect width="360" height="640" fill="#000" opacity="0.18"/>
+            <path d="M 24 58 L 24 28 L 54 28 M 306 28 L 336 28 L 336 58 M 24 582 L 24 612 L 54 612 M 306 612 L 336 612 L 336 582" fill="none" stroke="#FFFFFF" stroke-opacity="0.82" stroke-width="1.8"/>
+            <circle cx="46" cy="48" r="5" fill="#E54D3A"/>
+            <text x="58" y="52" fill="#FFFFFF" font-family="${FONT_MONO}" font-size="11" font-weight="700" letter-spacing="1.5">REC</text>
+            <rect x="286" y="42" width="32" height="14" rx="2" fill="none" stroke="#FFF" stroke-width="1.4"/>
+            <rect x="289" y="45" width="21" height="8" rx="1" fill="#FFF"/>
+            <rect x="319" y="46" width="2.5" height="6" fill="#FFF"/>
+            <path d="M 164 320 L 196 320 M 180 304 L 180 336" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="1.2"/>
+            <rect x="148" y="294" width="64" height="52" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1"/>
+            <text x="38" y="544" fill="#FFFFFF" font-family="${FONT_MONO}" font-size="9.5" letter-spacing="1.2">${esc(meta)}</text>
+            <text x="38" y="568" fill="#FFFFFF" font-family="${FONT_SERIF}" font-size="18" font-style="italic">${esc(t.slice(0, 22))}</text>
+            ${renderLines(wrapLines(sub, 25, 2), 38, 588, 13, `fill="#F0ECE5" font-family="${FONT_SANS}" font-size="9.8"`)}
+            <text x="328" y="592" text-anchor="end" fill="#FF8C42" font-family="${FONT_MONO}" font-size="15" font-weight="700" letter-spacing="2">${esc(dt)}</text>
+          `;
+
+        /* 13 — Super 8 Cinema */
+        case "super8":
+          return `
+            <rect width="360" height="640" fill="#0B0B0A"/>
+            <text x="180" y="96" text-anchor="middle" fill="#8C857A" font-family="${FONT_MONO}" font-size="8.5" letter-spacing="3">${esc(dt)}</text>
+            ${photoSlot(ctx, 0, 24, 152, 312, 246, 22)}
+            <rect x="24" y="152" width="312" height="246" rx="22" fill="none" stroke="#2D2A26" stroke-width="2"/>
+            ${renderLines(wrapLines(sub, 34, 2), 180, 448, 20, `text-anchor="middle" fill="#EBD594" font-family="${FONT_SERIF}" font-size="14.5" font-style="italic"`)}
+            <line x1="150" y1="504" x2="210" y2="504" stroke="#4D4840" stroke-width="1"/>
+            <text x="180" y="530" text-anchor="middle" fill="#EAE4D9" font-family="${FONT_MONO}" font-size="10" letter-spacing="2.2">${esc(t.slice(0, 24))}</text>
+            <text x="180" y="550" text-anchor="middle" fill="#7D766D" font-family="${FONT_MONO}" font-size="8.5" letter-spacing="1.8">${esc(meta)} • ${esc(handle)}</text>
+          `;
+
+        /* 14 — Vintage Postcard */
+        case "postcard":
+          return `
+            <rect width="360" height="640" fill="${p.soft}"/>
+            <g transform="rotate(-1.5 180 320)">
+              <rect x="24" y="160" width="316" height="320" rx="4" fill="#000" opacity="0.1"/>
+              <rect x="20" y="154" width="316" height="320" rx="4" fill="${p.surface}" stroke="${p.line}" stroke-width="1"/>
+              ${photoSlot(ctx, 0, 32, 166, 154, 296, 2)}
+              <line x1="196" y1="170" x2="196" y2="458" stroke="${p.line}" stroke-width="1"/>
+              <rect x="274" y="168" width="46" height="58" fill="${p.bg}" stroke="${p.accent}" stroke-dasharray="3 2" stroke-width="1.2"/>
+              <circle cx="297" cy="197" r="11" fill="${p.accent}" opacity="0.35"/>
+              ${stampSVG(256, 208, 22, "POST", "2026", p.muted)}
+              <text x="208" y="256" fill="${p.accent}" font-family="${FONT_MONO}" font-size="8" letter-spacing="1.2">${esc(meta)}</text>
+              ${renderLines(wrapLines(t, 16, 2), 208, 286, 22, `fill="${p.ink}" font-family="${FONT_SERIF}" font-size="18" font-style="italic"`)}
+              ${renderLines(wrapLines(sub, 19, 3), 208, 342, 14, `fill="${p.muted}" font-family="${FONT_SANS}" font-size="10"`)}
+              <line x1="208" y1="412" x2="318" y2="412" stroke="${p.line}" stroke-width="0.9"/>
+              <line x1="208" y1="432" x2="318" y2="432" stroke="${p.line}" stroke-width="0.9"/>
+              <text x="208" y="454" fill="${p.muted}" font-family="${FONT_MONO}" font-size="8">${esc(dt)}</text>
+            </g>
+            <text x="180" y="544" text-anchor="middle" fill="${p.muted}" font-family="${FONT_SANS}" font-size="9.5" letter-spacing="1.2">${esc(handle)}</text>
+          `;
+
+        /* 15 — Grid 2×2 Clean */
+        case "grid_2x2":
+          return `
+            <rect width="360" height="640" fill="${p.bg}"/>
+            <text x="180" y="72" text-anchor="middle" fill="${p.ink}" font-family="${FONT_SERIF}" font-size="25" font-style="italic">${esc(t.slice(0, 22))}</text>
+            <text x="180" y="92" text-anchor="middle" fill="${p.muted}" font-family="${FONT_MONO}" font-size="8.5" letter-spacing="2.2">${esc(dt)}</text>
+            ${photoSlot(ctx, 0, 26, 120, 150, 200, 8)}
+            ${photoSlot(ctx, 1, 184, 120, 150, 200, 8)}
+            ${photoSlot(ctx, 2, 26, 328, 150, 200, 8)}
+            ${photoSlot(ctx, 3, 184, 328, 150, 200, 8)}
+            <circle cx="180" cy="324" r="14" fill="${p.bg}"/>
+            ${sparkIcon(180, 324, 6, p.accent)}
+            ${renderLines(wrapLines(sub, 38, 2), 180, 566, 16, `text-anchor="middle" fill="${p.muted}" font-family="${FONT_SANS}" font-size="11.5"`)}
+            <text x="180" y="608" text-anchor="middle" fill="${p.accent}" font-family="${FONT_MONO}" font-size="8.5" letter-spacing="1.8">${esc(meta)} • ${esc(handle)}</text>
+          `;
+
+        /* 16 — Asymmetric Triptych */
+        case "triptych":
+          return `
+            <rect width="360" height="640" fill="${p.bg}"/>
+            ${photoSlot(ctx, 0, 22, 26, 316, 286, 10)}
+            ${photoSlot(ctx, 1, 22, 322, 154, 198, 10)}
+            ${photoSlot(ctx, 2, 184, 322, 154, 198, 10)}
+            <text x="26" y="558" fill="${p.ink}" font-family="${FONT_SERIF}" font-size="24" font-style="italic">${esc(t.slice(0, 22))}</text>
+            <text x="334" y="556" text-anchor="end" fill="${p.accent}" font-family="${FONT_MONO}" font-size="9" letter-spacing="1.5">${esc(dt)}</text>
+            ${renderLines(wrapLines(sub, 38, 2), 26, 582, 15, `fill="${p.muted}" font-family="${FONT_SANS}" font-size="11.5"`)}
+          `;
+
+        /* 17 — Moodboard 3×2 */
+        case "moodboard":
+          return `
+            <rect width="360" height="640" fill="${p.bg}"/>
+            <text x="26" y="54" fill="${p.ink}" font-family="${FONT_SERIF}" font-size="26" font-style="italic">${esc(t.slice(0, 20))}</text>
+            <text x="334" y="54" text-anchor="end" fill="${p.muted}" font-family="${FONT_MONO}" font-size="8.5" letter-spacing="1.5">${esc(meta)}</text>
+            ${photoSlot(ctx, 0, 26, 78, 148, 142, 6)}
+            <rect x="186" y="78" width="148" height="142" rx="6" fill="${p.soft}"/>
+            <text x="260" y="138" text-anchor="middle" fill="${p.accent}" font-family="${FONT_MONO}" font-size="8.5" letter-spacing="2">${esc(dt)}</text>
+            <text x="260" y="160" text-anchor="middle" fill="${p.ink}" font-family="${FONT_SERIF}" font-size="18" font-style="italic">curated</text>
+            ${photoSlot(ctx, 1, 26, 230, 148, 142, 6)}
+            ${photoSlot(ctx, 2, 186, 230, 148, 142, 6)}
+            <rect x="26" y="382" width="148" height="142" rx="6" fill="${p.surface}" stroke="${p.line}" stroke-width="0.9"/>
+            ${renderLines(wrapLines(sub, 18, 4), 100, 434, 16, `text-anchor="middle" fill="${p.ink}" font-family="${FONT_SERIF}" font-size="12" font-style="italic"`)}
+            ${photoSlot(ctx, 3, 186, 382, 148, 142, 6)}
+            <circle cx="112" cy="568" r="11" fill="${p.ink}"/>
+            <circle cx="146" cy="568" r="11" fill="${p.accent}"/>
+            <circle cx="180" cy="568" r="11" fill="${p.muted}"/>
+            <circle cx="214" cy="568" r="11" fill="${p.soft}" stroke="${p.line}"/>
+            <circle cx="248" cy="568" r="11" fill="${p.surface}" stroke="${p.line}"/>
+            <text x="180" y="606" text-anchor="middle" fill="${p.muted}" font-family="${FONT_SANS}" font-size="9" letter-spacing="1.4">${esc(handle)}</text>
+          `;
+
+        /* 18 — Vertical Triple Split */
+        case "triple_v":
+          return `
+            <rect width="360" height="640" fill="${p.bg}"/>
+            ${photoSlot(ctx, 0, 0, 0, 118, 640, 0)}
+            ${photoSlot(ctx, 1, 121, 0, 118, 640, 0)}
+            ${photoSlot(ctx, 2, 242, 0, 118, 640, 0)}
+            <rect x="24" y="250" width="312" height="132" rx="14" fill="${p.surface}" opacity="0.88"/>
+            <text x="180" y="288" text-anchor="middle" fill="${p.accent}" font-family="${FONT_MONO}" font-size="8.5" letter-spacing="2.2">${esc(dt)}</text>
+            <text x="180" y="320" text-anchor="middle" fill="${p.ink}" font-family="${FONT_SERIF}" font-size="24" font-style="italic">${esc(t.slice(0, 22))}</text>
+            <text x="180" y="348" text-anchor="middle" fill="${p.muted}" font-family="${FONT_SANS}" font-size="11.5">${esc(sub.slice(0, 34))}</text>
+            <text x="180" y="610" text-anchor="middle" fill="#FFFFFF" font-family="${FONT_MONO}" font-size="9" letter-spacing="1.6">${esc(handle)}</text>
+          `;
+
+        /* 19 — Torn Paper Collage */
+        case "torn_collage":
+          return `
+            <rect width="360" height="640" fill="${p.bg}"/>
+            ${photoSlot(ctx, 0, 0, 0, 360, 304, 0)}
+            <path d="${tornTopPath(0, 272, 360, 116, 14)}" fill="${p.surface}"/>
+            <text x="180" y="326" text-anchor="middle" fill="${p.ink}" font-family="${FONT_SERIF}" font-size="29" font-style="italic">${esc(t.slice(0, 18))}</text>
+            <text x="180" y="350" text-anchor="middle" fill="${p.muted}" font-family="${FONT_SANS}" font-size="11">${esc(sub.slice(0, 38))}</text>
+            <path d="${tornTopPath(0, 364, 360, 276, 12)}" fill="${p.soft}"/>
+            ${photoSlot(ctx, 1, 0, 364, 360, 276, 0, { clipPath: tornTopPath(0, 364, 360, 276, 12) })}
+            ${tapeSVG(26, 268, 66, 20, -14, p.soft)}
+            ${tapeSVG(274, 356, 66, 20, 12, p.soft)}
+            <text x="330" y="610" text-anchor="end" fill="#FFFFFF" font-family="${FONT_MONO}" font-size="9" letter-spacing="1.5">${esc(dt)}</text>
+          `;
+
+        /* 20 — Photo Dump Freeform */
+        case "photo_dump":
+          return `
+            <rect width="360" height="640" fill="${p.bg}"/>
+            <text x="30" y="68" fill="${p.ink}" font-family="${FONT_SERIF}" font-size="40" font-style="italic">${esc(t.slice(0, 10))}</text>
+            <text x="328" y="60" text-anchor="end" fill="${p.accent}" font-family="${FONT_MONO}" font-size="9.5" letter-spacing="2">${esc(dt)}</text>
+            ${sparkIcon(226, 52, 8, p.accent)}
+            <g transform="rotate(-3 102 205)">
+              <rect x="26" y="106" width="152" height="198" rx="6" fill="${p.surface}"/>
+              ${photoSlot(ctx, 0, 32, 112, 140, 186, 4)}
+            </g>
+            <text x="32" y="100" fill="${p.muted}" font-family="${FONT_MONO}" font-size="8.5">01</text>
+            <g transform="rotate(3 262 202)">
+              <rect x="190" y="128" width="144" height="148" rx="6" fill="${p.surface}"/>
+              ${photoSlot(ctx, 1, 196, 134, 132, 136, 4)}
+            </g>
+            <text x="316" y="122" text-anchor="end" fill="${p.muted}" font-family="${FONT_MONO}" font-size="8.5">02</text>
+            <g transform="rotate(2 96 421)">
+              <rect x="28" y="340" width="136" height="162" rx="6" fill="${p.surface}"/>
+              ${photoSlot(ctx, 2, 34, 346, 124, 150, 4)}
+            </g>
+            <text x="34" y="520" fill="${p.muted}" font-family="${FONT_MONO}" font-size="8.5">03</text>
+            <g transform="rotate(-2 255 415)">
+              <rect x="176" y="308" width="158" height="214" rx="6" fill="${p.surface}"/>
+              ${photoSlot(ctx, 3, 182, 314, 146, 202, 4)}
+            </g>
+            <text x="322" y="538" text-anchor="end" fill="${p.muted}" font-family="${FONT_MONO}" font-size="8.5">04</text>
+            ${renderLines(wrapLines(sub, 34, 2), 180, 578, 16, `text-anchor="middle" fill="${p.ink}" font-family="${FONT_SERIF}" font-size="12.5" font-style="italic"`)}
+            <text x="180" y="616" text-anchor="middle" fill="${p.muted}" font-family="${FONT_SANS}" font-size="8.5" letter-spacing="1.5">${esc(handle)}</text>
+          `;
+
+        /* 21 — Checkered Grid & Note */
+        case "checkered":
+          return `
+            <rect width="360" height="640" fill="${p.bg}"/>
+            <text x="26" y="56" fill="${p.ink}" font-family="${FONT_SERIF}" font-size="24" font-style="italic">${esc(t.slice(0, 20))}</text>
+            <text x="334" y="54" text-anchor="end" fill="${p.accent}" font-family="${FONT_MONO}" font-size="9">${esc(dt)}</text>
+            ${photoSlot(ctx, 0, 26, 86, 150, 224, 10)}
+            <rect x="184" y="86" width="150" height="224" rx="10" fill="${p.surface}" stroke="${p.line}" stroke-width="1"/>
+            <text x="200" y="122" fill="${p.accent}" font-family="${FONT_MONO}" font-size="8.5" letter-spacing="1.6">${esc(meta)}</text>
+            ${renderLines(wrapLines(sub, 16, 5), 200, 156, 20, `fill="${p.ink}" font-family="${FONT_SERIF}" font-size="14" font-style="italic"`)}
+            ${sparkIcon(312, 286, 7, p.accent)}
+            ${photoSlot(ctx, 1, 26, 320, 150, 224, 10)}
+            ${photoSlot(ctx, 2, 184, 320, 150, 224, 10)}
+            <text x="180" y="592" text-anchor="middle" fill="${p.muted}" font-family="${FONT_SANS}" font-size="9.5" letter-spacing="1.4">${esc(handle)}</text>
+          `;
+
+        /* 22 — Notes App Minimal */
+        case "notes_app": {
+          const items = sub.split(/\n/).filter(Boolean).slice(0, 6);
+          const rows = items.map((item, i) => `
+            <g transform="translate(52 ${266 + i * 44})">
+              <circle cx="8" cy="-4" r="7" fill="${i === 0 ? p.accent : "none"}" stroke="${p.accent}" stroke-width="1.5"/>
+              ${i === 0 ? `<path d="M 4.5 -4 L 7 -1.5 L 11.5 -6.5" fill="none" stroke="${p.surface}" stroke-width="1.6" stroke-linecap="round"/>` : ""}
+              <text x="26" y="0" fill="${p.ink}" font-family="${FONT_SANS}" font-size="12.5">${esc(item.slice(0, 30))}</text>
+              <line x1="26" y1="16" x2="256" y2="16" stroke="${p.line}" stroke-width="0.6" stroke-dasharray="2 2"/>
+            </g>
+          `).join("");
+          return `
+            <rect width="360" height="640" fill="${p.bg}"/>
+            <rect x="28" y="88" width="304" height="464" rx="20" fill="${p.surface}" stroke="${p.line}" stroke-width="1"/>
+            <text x="52" y="128" fill="${p.accent}" font-family="${FONT_SANS}" font-size="11" font-weight="600">‹  ${esc(meta.slice(0, 24))}</text>
+            <text x="308" y="128" text-anchor="end" fill="${p.accent}" font-family="${FONT_SANS}" font-size="11">•••</text>
+            <text x="52" y="168" fill="${p.muted}" font-family="${FONT_SANS}" font-size="9.5">${esc(dt)}</text>
+            ${renderLines(wrapLines(t, 20, 2), 52, 204, 28, `fill="${p.ink}" font-family="${FONT_SERIF}" font-size="23" font-weight="700"`)}
+            ${rows}
+            <text x="180" y="592" text-anchor="middle" fill="${p.muted}" font-family="${FONT_SANS}" font-size="9.5" letter-spacing="1.2">${esc(handle)}</text>
+          `;
+        }
+
+        /* 23 — Big Serif Quote */
+        case "big_quote":
+          return `
+            <rect width="360" height="640" fill="${p.bg}"/>
+            <rect x="20" y="20" width="320" height="600" fill="none" stroke="${p.line}" stroke-width="1"/>
+            <text x="180" y="76" text-anchor="middle" fill="${p.accent}" font-family="${FONT_MONO}" font-size="9" letter-spacing="2.6">${esc(dt)}</text>
+            <text x="48" y="198" fill="${p.accent}" font-family="${FONT_SERIF}" font-size="96" opacity="0.32">“</text>
+            ${renderLines(wrapLines(t, 18, 5), 52, 248, 36, `fill="${p.ink}" font-family="${FONT_SERIF}" font-size="26" font-style="italic"`)}
+            <line x1="52" y1="452" x2="112" y2="452" stroke="${p.accent}" stroke-width="1.4"/>
+            <text x="52" y="482" fill="${p.muted}" font-family="${FONT_SANS}" font-size="13">${esc(sub.slice(0, 32))}</text>
+            <text x="52" y="582" fill="${p.muted}" font-family="${FONT_MONO}" font-size="8.5" letter-spacing="2">${esc(meta)}</text>
+            <text x="308" y="582" text-anchor="end" fill="${p.accent}" font-family="${FONT_SANS}" font-size="9.5">${esc(handle)}</text>
+          `;
+
+        /* 24 — Typewriter Diary */
+        case "typewriter": {
+          let lines = "";
+          for (let y = 110; y <= 580; y += 26) {
+            lines += `<line x1="28" y1="${y}" x2="332" y2="${y}" stroke="${p.line}" stroke-opacity="0.5" stroke-width="0.7"/>`;
+          }
+          return `
+            <rect width="360" height="640" fill="${p.surface}"/>
+            ${lines}
+            <line x1="58" y1="0" x2="58" y2="640" stroke="#C86D63" stroke-opacity="0.4" stroke-width="1.1"/>
+            <text x="72" y="64" fill="${p.accent}" font-family="${FONT_MONO}" font-size="9" letter-spacing="1.6">${esc(dt)}</text>
+            <text x="72" y="102" fill="${p.ink}" font-family="${FONT_MONO}" font-size="14" font-weight="700">${esc(t.slice(0, 26))}</text>
+            ${renderLines(wrapLines(sub, 27, 9), 72, 154, 26, `fill="${p.ink}" font-family="${FONT_MONO}" font-size="12"`)}
+            <rect x="200" y="472" width="126" height="58" rx="4" fill="none" stroke="${p.accent}" stroke-opacity="0.55" stroke-dasharray="3 2"/>
+            <text x="263" y="498" text-anchor="middle" fill="${p.accent}" font-family="${FONT_MONO}" font-size="8" letter-spacing="1.5">${esc(meta.slice(0, 14))}</text>
+            <text x="263" y="514" text-anchor="middle" fill="${p.muted}" font-family="${FONT_MONO}" font-size="8">${esc(handle)}</text>
+          `;
+        }
+
+        /* 25 — Dictionary Definition */
+        case "dictionary":
+          return `
+            <rect width="360" height="640" fill="${p.bg}"/>
+            <text x="40" y="150" fill="${p.accent}" font-family="${FONT_MONO}" font-size="9" letter-spacing="2.8">${esc(meta)}</text>
+            <line x1="40" y1="168" x2="320" y2="168" stroke="${p.ink}" stroke-width="1.4"/>
+            <text x="40" y="242" fill="${p.ink}" font-family="${FONT_SERIF}" font-size="52" font-weight="700">${esc(t.slice(0, 12))}</text>
+            <text x="42" y="276" fill="${p.muted}" font-family="${FONT_SERIF}" font-size="15" font-style="italic">${esc(dt)}</text>
+            <line x1="40" y1="306" x2="108" y2="306" stroke="${p.accent}" stroke-width="1.5"/>
+            <text x="40" y="346" fill="${p.accent}" font-family="${FONT_MONO}" font-size="11" font-weight="700">1.</text>
+            ${renderLines(wrapLines(sub, 30, 5), 62, 346, 26, `fill="${p.ink}" font-family="${FONT_SERIF}" font-size="16"`)}
+            <text x="40" y="560" fill="${p.muted}" font-family="${FONT_MONO}" font-size="8.5" letter-spacing="1.4">${esc(handle)}</text>
+            <line x1="40" y1="572" x2="320" y2="572" stroke="${p.line}" stroke-width="0.9"/>
+          `;
+
+        /* 26 — Daily Affirmation Pill */
+        case "affirmation":
+          return `
+            <defs>
+              <radialGradient id="${ctx.uid}-aura1" cx="50%" cy="44%" r="54%">
+                <stop offset="0%" stop-color="${p.accent}" stop-opacity="0.48"/>
+                <stop offset="55%" stop-color="${p.soft}" stop-opacity="0.72"/>
+                <stop offset="100%" stop-color="${p.bg}" stop-opacity="1"/>
+              </radialGradient>
+            </defs>
+            <rect width="360" height="640" fill="${p.bg}"/>
+            <rect width="360" height="640" fill="url(#${ctx.uid}-aura1)"/>
+            <circle cx="180" cy="290" r="126" fill="none" stroke="${p.surface}" stroke-width="1.4" opacity="0.8"/>
+            <circle cx="180" cy="290" r="100" fill="${p.surface}" opacity="0.34"/>
+            <rect x="114" y="102" width="132" height="26" rx="13" fill="${p.surface}" opacity="0.85"/>
+            <text x="180" y="119" text-anchor="middle" fill="${p.ink}" font-family="${FONT_MONO}" font-size="8.5" letter-spacing="2">${esc(dt)}</text>
+            ${renderLines(wrapLines(t, 18, 4), 180, 266, 32, `text-anchor="middle" fill="${p.ink}" font-family="${FONT_SERIF}" font-size="24" font-style="italic"`)}
+            ${renderLines(wrapLines(sub, 34, 2), 180, 466, 17, `text-anchor="middle" fill="${p.muted}" font-family="${FONT_SANS}" font-size="11.5"`)}
+            <text x="180" y="592" text-anchor="middle" fill="${p.muted}" font-family="${FONT_MONO}" font-size="8.5" letter-spacing="2">${esc(meta)} • ${esc(handle)}</text>
+          `;
+
+        /* 27 — Letter Envelope */
+        case "envelope":
+          return `
+            <rect width="360" height="640" fill="${p.bg}"/>
+            <text x="180" y="88" text-anchor="middle" fill="${p.muted}" font-family="${FONT_MONO}" font-size="8.5" letter-spacing="2.4">${esc(dt)}</text>
+            <!-- Letter peeking out -->
+            <rect x="44" y="152" width="272" height="270" rx="6" fill="${p.surface}" stroke="${p.line}" stroke-width="1"/>
+            <text x="68" y="196" fill="${p.ink}" font-family="${FONT_SERIF}" font-size="20" font-style="italic">${esc(t.slice(0, 22))}</text>
+            ${renderLines(wrapLines(sub, 28, 4), 68, 232, 20, `fill="${p.muted}" font-family="${FONT_SERIF}" font-size="13"`)}
+            <!-- Envelope pocket -->
+            <polygon points="28,318 332,318 332,506 28,506" fill="${p.soft}" stroke="${p.line}" stroke-width="1"/>
+            <polygon points="28,318 180,418 332,318" fill="${p.bg}" stroke="${p.line}" stroke-width="1"/>
+            <circle cx="180" cy="414" r="22" fill="${p.accent}"/>
+            <circle cx="180" cy="414" r="16" fill="none" stroke="${p.surface}" stroke-opacity="0.6" stroke-width="1"/>
+            ${sparkIcon(180, 414, 7, p.surface)}
+            <text x="180" y="556" text-anchor="middle" fill="${p.ink}" font-family="${FONT_MONO}" font-size="9" letter-spacing="2">${esc(meta)}</text>
+            <text x="180" y="578" text-anchor="middle" fill="${p.muted}" font-family="${FONT_SANS}" font-size="9.5">${esc(handle)}</text>
+          `;
+
+        /* 28 — Newspaper Clipping */
+        case "newspaper":
+          return `
+            <rect width="360" height="640" fill="${p.surface}"/>
+            <line x1="22" y1="36" x2="338" y2="36" stroke="${p.ink}" stroke-width="2.2"/>
+            <line x1="22" y1="41" x2="338" y2="41" stroke="${p.ink}" stroke-width="0.8"/>
+            <text x="180" y="78" text-anchor="middle" fill="${p.ink}" font-family="${FONT_SERIF}" font-size="28" font-weight="700" letter-spacing="1.5">${esc(t.slice(0, 18))}</text>
+            <line x1="22" y1="90" x2="338" y2="90" stroke="${p.ink}" stroke-width="0.8"/>
+            <text x="26" y="106" fill="${p.muted}" font-family="${FONT_MONO}" font-size="8">${esc(dt)}</text>
+            <text x="334" y="106" text-anchor="end" fill="${p.muted}" font-family="${FONT_MONO}" font-size="8">${esc(meta)}</text>
+            <line x1="22" y1="114" x2="338" y2="114" stroke="${p.ink}" stroke-width="1.4"/>
+            ${photoSlot(ctx, 0, 24, 130, 312, 232, 0)}
+            <text x="24" y="382" fill="${p.muted}" font-family="${FONT_MONO}" font-size="7.5">FIG. 01 — ARCHIVE PHOTO</text>
+            <line x1="180" y1="402" x2="180" y2="572" stroke="${p.line}" stroke-width="0.9"/>
+            ${renderLines(wrapLines(sub, 18, 5), 24, 424, 19, `fill="${p.ink}" font-family="${FONT_SERIF}" font-size="13.5"`)}
+            <text x="196" y="424" fill="${p.ink}" font-family="${FONT_SERIF}" font-size="11.5">Catatan redaksi:</text>
+            <text x="196" y="446" fill="${p.muted}" font-family="${FONT_SANS}" font-size="10.5">Luangkan waktu</text>
+            <text x="196" y="464" fill="${p.muted}" font-family="${FONT_SANS}" font-size="10.5">sejenak untuk</text>
+            <text x="196" y="482" fill="${p.muted}" font-family="${FONT_SANS}" font-size="10.5">menghirup napas</text>
+            <text x="196" y="500" fill="${p.muted}" font-family="${FONT_SANS}" font-size="10.5">lebih dalam.</text>
+            <line x1="22" y1="590" x2="338" y2="590" stroke="${p.ink}" stroke-width="1"/>
+            <text x="180" y="610" text-anchor="middle" fill="${p.muted}" font-family="${FONT_MONO}" font-size="8.5">${esc(handle)}</text>
+          `;
+
+        /* 29 — Now Playing Glass */
+        case "now_playing":
+          return `
+            ${photoSlot(ctx, 0, 0, 0, 360, 640, 0)}
+            <rect width="360" height="640" fill="${p.dark}" opacity="0.58"/>
+            <rect x="28" y="96" width="304" height="448" rx="22" fill="${p.surface}" fill-opacity="0.16" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1"/>
+            <text x="180" y="130" text-anchor="middle" fill="#EAE4D9" font-family="${FONT_MONO}" font-size="8.5" letter-spacing="2.6">${esc(meta)}</text>
+            ${photoSlot(ctx, 0, 56, 150, 248, 224, 14)}
+            <text x="56" y="408" fill="#FFFFFF" font-family="${FONT_SERIF}" font-size="21" font-style="italic">${esc(t.slice(0, 22))}</text>
+            <text x="56" y="428" fill="#DCD6CB" font-family="${FONT_SANS}" font-size="11.5">${esc(sub.slice(0, 30))}</text>
+            <rect x="56" y="454" width="248" height="3.5" rx="2" fill="#FFFFFF" fill-opacity="0.28"/>
+            <rect x="56" y="454" width="128" height="3.5" rx="2" fill="#FFFFFF"/>
+            <circle cx="184" cy="455.7" r="5" fill="#FFFFFF"/>
+            <text x="56" y="473" fill="#CFC9BE" font-family="${FONT_MONO}" font-size="8.5">${esc(dt)}</text>
+            <circle cx="180" cy="502" r="20" fill="#FFFFFF"/>
+            <rect x="174" y="494" width="4" height="16" rx="1" fill="${p.dark}"/>
+            <rect x="182" y="494" width="4" height="16" rx="1" fill="${p.dark}"/>
+            <polygon points="122,502 134,494 134,510" fill="#FFFFFF"/>
+            <polygon points="238,502 226,494 226,510" fill="#FFFFFF"/>
+            <text x="180" y="582" text-anchor="middle" fill="#E6E0D5" font-family="${FONT_SANS}" font-size="9.5" letter-spacing="1.4">${esc(handle)}</text>
+          `;
+
+        /* 30 — Vinyl Record Spin */
+        case "vinyl":
+          return `
+            <rect width="360" height="640" fill="${p.bg}"/>
+            <text x="180" y="72" text-anchor="middle" fill="${p.accent}" font-family="${FONT_MONO}" font-size="9" letter-spacing="2.6">${esc(meta)}</text>
+            <!-- Vinyl disk peeking out -->
+            <circle cx="222" cy="272" r="108" fill="#1A1918"/>
+            <circle cx="222" cy="272" r="94" fill="none" stroke="#302E2B" stroke-width="1"/>
+            <circle cx="222" cy="272" r="80" fill="none" stroke="#282623" stroke-width="1"/>
+            <circle cx="222" cy="272" r="66" fill="none" stroke="#32302D" stroke-width="1"/>
+            <circle cx="222" cy="272" r="34" fill="${p.accent}"/>
+            <circle cx="222" cy="272" r="8" fill="${p.bg}"/>
+            <!-- Sleeve cover -->
+            <rect x="34" y="160" width="224" height="224" rx="4" fill="#000" opacity="0.16"/>
+            ${photoSlot(ctx, 0, 30, 156, 224, 224, 4)}
+            <text x="34" y="438" fill="${p.ink}" font-family="${FONT_SERIF}" font-size="28" font-style="italic">${esc(t.slice(0, 20))}</text>
+            ${renderLines(wrapLines(sub, 34, 2), 34, 468, 18, `fill="${p.muted}" font-family="${FONT_SANS}" font-size="12"`)}
+            <line x1="34" y1="538" x2="326" y2="538" stroke="${p.line}" stroke-width="0.9"/>
+            <text x="34" y="564" fill="${p.accent}" font-family="${FONT_MONO}" font-size="9" letter-spacing="1.6">${esc(dt)}</text>
+            <text x="326" y="564" text-anchor="end" fill="${p.muted}" font-family="${FONT_SANS}" font-size="9.5">${esc(handle)}</text>
+          `;
+
+        /* 31 — Cassette Tape Retro */
+        case "cassette":
+          return `
+            <rect width="360" height="640" fill="${p.bg}"/>
+            <text x="180" y="96" text-anchor="middle" fill="${p.muted}" font-family="${FONT_MONO}" font-size="9" letter-spacing="2.4">${esc(meta)}</text>
+            <rect x="28" y="198" width="304" height="196" rx="14" fill="${p.dark}"/>
+            <rect x="44" y="214" width="272" height="118" rx="6" fill="${p.surface}"/>
+            <rect x="44" y="214" width="272" height="26" rx="6" fill="${p.accent}"/>
+            <text x="60" y="231" fill="${p.surface}" font-family="${FONT_MONO}" font-size="9" font-weight="700" letter-spacing="1.4">${esc(dt)}</text>
+            <text x="180" y="272" text-anchor="middle" fill="${p.ink}" font-family="${FONT_SERIF}" font-size="22" font-style="italic">${esc(t.slice(0, 22))}</text>
+            <!-- Tape window -->
+            <rect x="86" y="286" width="188" height="36" rx="18" fill="${p.dark}"/>
+            <circle cx="122" cy="304" r="13" fill="${p.surface}"/>
+            <circle cx="122" cy="304" r="6" fill="${p.dark}"/>
+            <circle cx="238" cy="304" r="13" fill="${p.surface}"/>
+            <circle cx="238" cy="304" r="6" fill="${p.dark}"/>
+            <rect x="148" y="294" width="64" height="20" fill="#4A3F35"/>
+            <polygon points="88,394 112,350 248,350 272,394" fill="#2A2724"/>
+            <circle cx="124" cy="378" r="6" fill="${p.bg}"/>
+            <circle cx="236" cy="378" r="6" fill="${p.bg}"/>
+            ${renderLines(wrapLines(sub, 34, 2), 180, 464, 18, `text-anchor="middle" fill="${p.muted}" font-family="${FONT_SANS}" font-size="12"`)}
+            <text x="180" y="556" text-anchor="middle" fill="${p.accent}" font-family="${FONT_MONO}" font-size="9" letter-spacing="1.6">${esc(handle)}</text>
+          `;
+
+        /* 32 — Lyric Card Overlay */
+        case "lyric_card":
+          return `
+            ${photoSlot(ctx, 0, 0, 0, 360, 640, 0)}
+            <rect width="360" height="640" fill="${p.dark}" opacity="0.28"/>
+            <rect x="26" y="392" width="308" height="176" rx="16" fill="${p.surface}" fill-opacity="0.9"/>
+            <rect x="46" y="416" width="32" height="32" rx="8" fill="${p.accent}"/>
+            <text x="62" y="438" text-anchor="middle" fill="${p.surface}" font-family="${FONT_SERIF}" font-size="16">♪</text>
+            <text x="90" y="429" fill="${p.ink}" font-family="${FONT_SANS}" font-size="11" font-weight="600">${esc(meta)}</text>
+            <text x="90" y="444" fill="${p.muted}" font-family="${FONT_MONO}" font-size="8.5">${esc(dt)}</text>
+            ${renderLines(wrapLines(t, 24, 3), 46, 480, 22, `fill="${p.ink}" font-family="${FONT_SERIF}" font-size="16.5" font-style="italic"`)}
+            <text x="46" y="548" fill="${p.muted}" font-family="${FONT_SANS}" font-size="10">${esc(sub.slice(0, 34))}</text>
+            <text x="180" y="606" text-anchor="middle" fill="#FFFFFF" font-family="${FONT_SANS}" font-size="9.5" letter-spacing="1.4">${esc(handle)}</text>
+          `;
+
+        /* 33 — Soundwave Voice Note */
+        case "voice_note": {
+          const heights = [10,22,16,32,26,42,20,38,52,28,18,46,34,24,14,36,48,26,20,32,16,12,26,18];
+          const bars = heights.map((h, i) => {
+            const x = 100 + i * 8.2;
+            const col = i < 13 ? p.accent : p.line;
+            return `<rect x="${x.toFixed(1)}" y="${(300 - h / 2).toFixed(1)}" width="4" height="${h}" rx="2" fill="${col}"/>`;
+          }).join("");
+          return `
+            <rect width="360" height="640" fill="${p.bg}"/>
+            <text x="180" y="138" text-anchor="middle" fill="${p.muted}" font-family="${FONT_MONO}" font-size="9" letter-spacing="2.2">${esc(meta)}</text>
+            <text x="180" y="198" text-anchor="middle" fill="${p.ink}" font-family="${FONT_SERIF}" font-size="23" font-style="italic">${esc(t.slice(0, 26))}</text>
+            <rect x="28" y="256" width="304" height="88" rx="44" fill="${p.surface}" stroke="${p.line}" stroke-width="1"/>
+            <circle cx="68" cy="300" r="21" fill="${p.accent}"/>
+            <polygon points="64,291 77,300 64,309" fill="${p.surface}"/>
+            ${bars}
+            <text x="312" y="366" text-anchor="end" fill="${p.muted}" font-family="${FONT_MONO}" font-size="10">${esc(dt)}</text>
+            ${renderLines(wrapLines(sub, 30, 3), 180, 426, 22, `text-anchor="middle" fill="${p.ink}" font-family="${FONT_SERIF}" font-size="15" font-style="italic"`)}
+            <text x="180" y="576" text-anchor="middle" fill="${p.muted}" font-family="${FONT_SANS}" font-size="9.5" letter-spacing="1.4">${esc(handle)}</text>
+          `;
+        }
+
+        /* 34 — Coffee Shop Receipt */
+        case "receipt": {
+          const rows = sub.split(/\n/).filter(Boolean).slice(0, 5);
+          const prices = ["28K", "24K", "00K", "00K", "15K"];
+          const zig = [];
+          for (let i = 0; i <= 20; i++) {
+            zig.push(`${46 + i * 13.4},${i % 2 === 0 ? 548 : 538}`);
+          }
+          return `
+            <rect width="360" height="640" fill="${p.soft}"/>
+            <polygon points="46,72 314,72 314,548 ${zig.reverse().join(" ")}" fill="${p.surface}"/>
+            <text x="180" y="122" text-anchor="middle" fill="${p.ink}" font-family="${FONT_MONO}" font-size="18" font-weight="700" letter-spacing="2.8">${esc(t.slice(0, 18))}</text>
+            <text x="180" y="144" text-anchor="middle" fill="${p.muted}" font-family="${FONT_MONO}" font-size="8.5">${esc(dt)}</text>
+            <line x1="68" y1="164" x2="292" y2="164" stroke="${p.ink}" stroke-dasharray="3 3" stroke-width="0.9"/>
+            ${rows.map((r, i) => `
+              <text x="68" y="${204 + i * 32}" fill="${p.ink}" font-family="${FONT_MONO}" font-size="11">${esc(r.slice(0, 20))}</text>
+              <text x="292" y="${204 + i * 32}" text-anchor="end" fill="${p.muted}" font-family="${FONT_MONO}" font-size="11">${prices[i]}</text>
+            `).join("")}
+            <line x1="68" y1="364" x2="292" y2="364" stroke="${p.ink}" stroke-dasharray="3 3" stroke-width="0.9"/>
+            <text x="68" y="396" fill="${p.ink}" font-family="${FONT_MONO}" font-size="12" font-weight="700">${esc(meta.slice(0, 20))}</text>
+            <text x="292" y="396" text-anchor="end" fill="${p.accent}" font-family="${FONT_MONO}" font-size="12" font-weight="700">100%</text>
+            ${barcodeSVG(84, 434, 192, 46, p.ink)}
+            <text x="180" y="502" text-anchor="middle" fill="${p.muted}" font-family="${FONT_MONO}" font-size="8">TERIMA KASIH • ${esc(handle)}</text>
+          `;
+        }
+
+        /* 35 — Daily Routine Timeline */
+        case "timeline": {
+          const rows = sub.split(/\n/).filter(Boolean).slice(0, 3);
+          return `
+            <rect width="360" height="640" fill="${p.bg}"/>
+            <text x="34" y="64" fill="${p.accent}" font-family="${FONT_MONO}" font-size="9" letter-spacing="2">${esc(dt)}</text>
+            <text x="34" y="98" fill="${p.ink}" font-family="${FONT_SERIF}" font-size="28" font-style="italic">${esc(t.slice(0, 18))}</text>
+            <line x1="56" y1="146" x2="56" y2="510" stroke="${p.line}" stroke-width="1.5"/>
+            ${[0, 1, 2].map(i => {
+              const cy = 186 + i * 144;
+              const txt = rows[i] || `Momen ${i + 1}`;
+              return `
+                <circle cx="56" cy="${cy}" r="6" fill="${p.accent}"/>
+                ${photoSlot(ctx, i, 86, cy - 50, 100, 100, 50)}
+                <circle cx="136" cy="${cy}" r="50" fill="none" stroke="${p.surface}" stroke-width="3"/>
+                ${renderLines(wrapLines(txt, 14, 3), 204, cy - 6, 17, `fill="${p.ink}" font-family="${FONT_SANS}" font-size="12"`)}
+              `;
+            }).join("")}
+            <text x="180" y="592" text-anchor="middle" fill="${p.muted}" font-family="${FONT_MONO}" font-size="8.5" letter-spacing="1.6">${esc(meta)} • ${esc(handle)}</text>
+          `;
+        }
+
+        /* 36 — Current Vibe Check */
+        case "vibe_check": {
+          const lines = sub.split(/\n/).filter(Boolean).slice(0, 4);
+          return `
+            <rect width="360" height="640" fill="${p.bg}"/>
+            <text x="32" y="70" fill="${p.ink}" font-family="${FONT_SERIF}" font-size="36" font-style="italic">${esc(t.slice(0, 14))}</text>
+            <text x="328" y="68" text-anchor="end" fill="${p.accent}" font-family="${FONT_MONO}" font-size="8.5" letter-spacing="1.8">${esc(dt)}</text>
+            <line x1="32" y1="86" x2="328" y2="86" stroke="${p.line}" stroke-width="1"/>
+            ${lines.map((line, i) => {
+              const parts = line.split(":");
+              const label = (parts[0] || "").trim();
+              const val = parts.slice(1).join(":").trim() || line;
+              const y = 124 + i * 44;
+              return `
+                <text x="32" y="${y}" fill="${p.accent}" font-family="${FONT_MONO}" font-size="9.5" letter-spacing="1.4">${esc((parts.length > 1 ? label : `0${i+1}`).toUpperCase())}</text>
+                <text x="132" y="${y}" fill="${p.ink}" font-family="${FONT_SERIF}" font-size="14.5">${esc(val.slice(0, 22))}</text>
+                <line x1="32" y1="${y + 14}" x2="328" y2="${y + 14}" stroke="${p.line}" stroke-opacity="0.65" stroke-width="0.7"/>
+              `;
+            }).join("")}
+            ${photoSlot(ctx, 0, 32, 314, 296, 266, 10)}
+            <text x="180" y="610" text-anchor="middle" fill="${p.muted}" font-family="${FONT_SANS}" font-size="9.5" letter-spacing="1.4">${esc(meta)} • ${esc(handle)}</text>
+          `;
+        }
+
+        /* 37 — Morning Window Shadow */
+        case "window_shadow":
+          return `
+            ${photoSlot(ctx, 0, 0, 0, 360, 640, 0)}
+            <rect width="360" height="640" fill="${p.dark}" opacity="0.24"/>
+            <line x1="180" y1="0" x2="180" y2="640" stroke="${p.dark}" stroke-opacity="0.16" stroke-width="18"/>
+            <line x1="0" y1="290" x2="360" y2="336" stroke="${p.dark}" stroke-opacity="0.14" stroke-width="18"/>
+            <text x="180" y="138" text-anchor="middle" fill="#FFFFFF" font-family="${FONT_SANS}" font-size="68" font-weight="200" letter-spacing="2">${esc(t.slice(0, 8))}</text>
+            <text x="180" y="168" text-anchor="middle" fill="#F4EFE6" font-family="${FONT_MONO}" font-size="10" letter-spacing="2.4">${esc(dt)}</text>
+            ${renderLines(wrapLines(sub, 30, 3), 180, 520, 20, `text-anchor="middle" fill="#FFFFFF" font-family="${FONT_SERIF}" font-size="14.5" font-style="italic"`)}
+            <text x="180" y="596" text-anchor="middle" fill="#EEE8DF" font-family="${FONT_SANS}" font-size="9.5" letter-spacing="1.4">${esc(handle)}</text>
+          `;
+
+        /* 38 — Skincare / Flatlay Tag */
+        case "flatlay_tag":
+          return `
+            <rect width="360" height="640" fill="${p.bg}"/>
+            ${photoSlot(ctx, 0, 24, 90, 312, 420, 12)}
+            <!-- Callout pins -->
+            <circle cx="152" cy="242" r="5" fill="#FFFFFF"/>
+            <line x1="152" y1="242" x2="72" y2="206" stroke="#FFFFFF" stroke-width="1.2"/>
+            <rect x="34" y="184" width="96" height="22" rx="11" fill="${p.surface}"/>
+            <text x="82" y="199" text-anchor="middle" fill="${p.ink}" font-family="${FONT_MONO}" font-size="8">01. FAVORIT</text>
+            <circle cx="220" cy="368" r="5" fill="#FFFFFF"/>
+            <line x1="220" y1="368" x2="274" y2="394" stroke="#FFFFFF" stroke-width="1.2"/>
+            <rect x="224" y="394" width="98" height="22" rx="11" fill="${p.surface}"/>
+            <text x="273" y="409" text-anchor="middle" fill="${p.ink}" font-family="${FONT_MONO}" font-size="8">02. ESSENTIALS</text>
+            <text x="26" y="64" fill="${p.ink}" font-family="${FONT_SERIF}" font-size="24" font-style="italic">${esc(t.slice(0, 22))}</text>
+            <text x="334" y="62" text-anchor="end" fill="${p.accent}" font-family="${FONT_MONO}" font-size="8.5">${esc(dt)}</text>
+            <text x="26" y="548" fill="${p.ink}" font-family="${FONT_SANS}" font-size="12.5">${esc(sub.slice(0, 36))}</text>
+            <text x="26" y="574" fill="${p.muted}" font-family="${FONT_MONO}" font-size="8.5" letter-spacing="1.4">${esc(meta)}  •  ${esc(handle)}</text>
+          `;
+
+        /* 39 — Aesthetic Checklist */
+        case "checklist": {
+          const items = sub.split(/\n/).filter(Boolean).slice(0, 4);
+          return `
+            <rect width="360" height="640" fill="${p.bg}"/>
+            <rect x="28" y="60" width="304" height="520" rx="16" fill="${p.surface}" stroke="${p.line}" stroke-width="1"/>
+            ${photoSlot(ctx, 0, 206, 84, 102, 102, 10)}
+            <text x="50" y="108" fill="${p.accent}" font-family="${FONT_MONO}" font-size="9" letter-spacing="2">${esc(dt)}</text>
+            ${renderLines(wrapLines(t, 12, 2), 50, 140, 28, `fill="${p.ink}" font-family="${FONT_SERIF}" font-size="24" font-style="italic"`)}
+            <line x1="50" y1="214" x2="310" y2="214" stroke="${p.line}" stroke-width="0.9"/>
+            ${items.map((item, i) => {
+              const y = 258 + i * 62;
+              const done = i < 2;
+              return `
+                <rect x="50" y="${y - 14}" width="20" height="20" rx="5" fill="${done ? p.accent : "none"}" stroke="${p.accent}" stroke-width="1.5"/>
+                ${done ? `<path d="M 54.5 ${y - 4} L 58.5 ${y} L 65.5 ${y - 8}" fill="none" stroke="${p.surface}" stroke-width="2" stroke-linecap="round"/>` : ""}
+                <text x="84" y="${y}" fill="${done ? p.muted : p.ink}" font-family="${FONT_SANS}" font-size="13">${esc(item.slice(0, 26))}</text>
+                <line x1="84" y1="${y + 20}" x2="308" y2="${y + 20}" stroke="${p.line}" stroke-opacity="0.55" stroke-width="0.7"/>
+              `;
+            }).join("")}
+            <text x="180" y="538" text-anchor="middle" fill="${p.accent}" font-family="${FONT_MONO}" font-size="9" letter-spacing="2">${esc(meta)}</text>
+            <text x="180" y="560" text-anchor="middle" fill="${p.muted}" font-family="${FONT_SANS}" font-size="9.5">${esc(handle)}</text>
+          `;
+        }
+
+        /* 40 — Boarding Pass Trip */
+        case "boarding_pass":
+          return `
+            <rect width="360" height="640" fill="${p.soft}"/>
+            <rect x="30" y="64" width="300" height="512" rx="16" fill="${p.surface}"/>
+            <rect x="30" y="64" width="300" height="60" rx="16" fill="${p.ink}"/>
+            <rect x="30" y="102" width="300" height="22" fill="${p.ink}"/>
+            <text x="52" y="100" fill="${p.surface}" font-family="${FONT_MONO}" font-size="11" letter-spacing="2.4">BOARDING PASS</text>
+            <text x="308" y="100" text-anchor="end" fill="${p.accent}" font-family="${FONT_MONO}" font-size="10">FIRST CLASS</text>
+            <text x="180" y="176" text-anchor="middle" fill="${p.ink}" font-family="${FONT_SANS}" font-size="34" font-weight="700" letter-spacing="2">${esc(t.slice(0, 12))}</text>
+            <text x="180" y="198" text-anchor="middle" fill="${p.muted}" font-family="${FONT_MONO}" font-size="9" letter-spacing="1.6">${esc(dt)}  •  ${esc(meta)}</text>
+            ${photoSlot(ctx, 0, 50, 220, 260, 186, 10)}
+            <circle cx="30" cy="434" r="14" fill="${p.soft}"/>
+            <circle cx="330" cy="434" r="14" fill="${p.soft}"/>
+            <line x1="50" y1="434" x2="310" y2="434" stroke="${p.line}" stroke-dasharray="5 4" stroke-width="1.2"/>
+            ${renderLines(wrapLines(sub, 30, 2), 180, 470, 16, `text-anchor="middle" fill="${p.muted}" font-family="${FONT_SERIF}" font-size="12" font-style="italic"`)}
+            ${barcodeSVG(76, 512, 208, 38, p.ink)}
+            <text x="180" y="564" text-anchor="middle" fill="${p.muted}" font-family="${FONT_MONO}" font-size="8.5">${esc(handle)}</text>
+          `;
+
+        /* 41 — Monthly Recap Calendar */
+        case "calendar": {
+          const days = ["S","M","T","W","T","F","S"];
+          let cells = "";
+          for (let dIdx = 0; dIdx < 7; dIdx++) {
+            cells += `<text x="${48 + dIdx * 44}" y="352" text-anchor="middle" fill="${p.accent}" font-family="${FONT_MONO}" font-size="9" font-weight="700">${days[dIdx]}</text>`;
+          }
+          for (let n = 1; n <= 31; n++) {
+            const col = (n + 1) % 7;
+            const row = Math.floor((n + 1) / 7);
+            const cx = 48 + col * 44;
+            const cy = 382 + row * 32;
+            const mark = n === 28 || n === 14 || n === 6;
+            cells += mark
+              ? `<circle cx="${cx}" cy="${cy - 4}" r="11" fill="${n === 28 ? p.accent : p.soft}"/>`
+              : "";
+            cells += `<text x="${cx}" y="${cy}" text-anchor="middle" fill="${n === 28 ? p.surface : p.ink}" font-family="${FONT_SANS}" font-size="10.5">${n}</text>`;
+          }
+          return `
+            <rect width="360" height="640" fill="${p.bg}"/>
+            ${photoSlot(ctx, 0, 26, 28, 308, 224, 12)}
+            <text x="180" y="288" text-anchor="middle" fill="${p.ink}" font-family="${FONT_SERIF}" font-size="25" font-style="italic">${esc(t.slice(0, 22))}</text>
+            <text x="180" y="308" text-anchor="middle" fill="${p.muted}" font-family="${FONT_MONO}" font-size="8.5" letter-spacing="2.2">${esc(dt)}</text>
+            <line x1="36" y1="326" x2="324" y2="326" stroke="${p.line}" stroke-width="0.9"/>
+            ${cells}
+            <text x="180" y="566" text-anchor="middle" fill="${p.muted}" font-family="${FONT_SANS}" font-size="10.5">${esc(sub.slice(0, 38))}</text>
+            <text x="180" y="596" text-anchor="middle" fill="${p.accent}" font-family="${FONT_MONO}" font-size="8.5" letter-spacing="1.4">${esc(meta)} • ${esc(handle)}</text>
+          `;
+        }
+
+        /* 42 — Location Stamp Hero */
+        case "location_stamp":
+          return `
+            <rect width="360" height="640" fill="${p.bg}"/>
+            ${photoSlot(ctx, 0, 24, 42, 312, 434, 8)}
+            ${stampSVG(284, 96, 36, "ARRIVED", "2026", "#FFFFFF")}
+            <text x="32" y="516" fill="${p.ink}" font-family="${FONT_SERIF}" font-size="29" font-style="italic">${esc(t.slice(0, 22))}</text>
+            ${renderLines(wrapLines(sub, 36, 2), 32, 544, 16, `fill="${p.muted}" font-family="${FONT_SANS}" font-size="11.5"`)}
+            <line x1="32" y1="586" x2="328" y2="586" stroke="${p.line}" stroke-width="0.8"/>
+            <text x="32" y="608" fill="${p.accent}" font-family="${FONT_MONO}" font-size="8.5" letter-spacing="1.6">${esc(dt)}</text>
+            <text x="328" y="608" text-anchor="end" fill="${p.muted}" font-family="${FONT_MONO}" font-size="8.5">${esc(meta)}</text>
+          `;
+
+        /* 43 — Weekend Ticket Stub */
+        case "ticket_stub":
+          return `
+            <rect width="360" height="640" fill="${p.soft}"/>
+            <rect x="34" y="96" width="292" height="448" rx="14" fill="${p.surface}"/>
+            <circle cx="34" cy="398" r="18" fill="${p.soft}"/>
+            <circle cx="326" cy="398" r="18" fill="${p.soft}"/>
+            <line x1="60" y1="398" x2="300" y2="398" stroke="${p.line}" stroke-dasharray="5 4" stroke-width="1.2"/>
+            ${photoSlot(ctx, 0, 52, 114, 256, 212, 8)}
+            <text x="180" y="362" text-anchor="middle" fill="${p.ink}" font-family="${FONT_SERIF}" font-size="22" letter-spacing="1.5">${esc(t.slice(0, 20))}</text>
+            <text x="180" y="382" text-anchor="middle" fill="${p.accent}" font-family="${FONT_MONO}" font-size="8.5" letter-spacing="2">${esc(dt)}</text>
+            <text x="180" y="438" text-anchor="middle" fill="${p.muted}" font-family="${FONT_MONO}" font-size="9.5" letter-spacing="2">${esc(meta)}</text>
+            ${renderLines(wrapLines(sub, 30, 2), 180, 470, 16, `text-anchor="middle" fill="${p.ink}" font-family="${FONT_SERIF}" font-size="12.5" font-style="italic"`)}
+            <text x="180" y="520" text-anchor="middle" fill="${p.muted}" font-family="${FONT_SANS}" font-size="9">${esc(handle)}</text>
+          `;
+
+        /* 44 — Map Pin Diary */
+        case "map_pin": {
+          const stops = sub.split("→").map(s => s.trim()).filter(Boolean).slice(0, 3);
+          return `
+            <rect width="360" height="640" fill="${p.bg}"/>
+            <text x="30" y="64" fill="${p.accent}" font-family="${FONT_MONO}" font-size="8.5" letter-spacing="2">${esc(dt)}</text>
+            <text x="30" y="98" fill="${p.ink}" font-family="${FONT_SERIF}" font-size="30" font-style="italic">${esc(t.slice(0, 20))}</text>
+            <path d="M 60 156 Q 124 224 62 292 T 66 428" fill="none" stroke="${p.accent}" stroke-width="2" stroke-dasharray="5 4"/>
+            ${[0, 1, 2].map(i => {
+              const cy = 156 + i * 136;
+              return `
+                <circle cx="62" cy="${cy}" r="12" fill="${p.accent}"/>
+                <circle cx="62" cy="${cy}" r="4.5" fill="${p.surface}"/>
+                <text x="86" y="${cy + 4}" fill="${p.ink}" font-family="${FONT_SANS}" font-size="12.5" font-weight="600">${esc(stops[i] || `Titik ${i + 1}`)}</text>
+              `;
+            }).join("")}
+            ${photoSlot(ctx, 0, 198, 176, 132, 132, 10)}
+            ${photoSlot(ctx, 1, 198, 326, 132, 132, 10)}
+            <line x1="30" y1="538" x2="330" y2="538" stroke="${p.line}" stroke-width="0.9"/>
+            <text x="30" y="564" fill="${p.muted}" font-family="${FONT_MONO}" font-size="8.5" letter-spacing="1.6">${esc(meta)}</text>
+            <text x="330" y="564" text-anchor="end" fill="${p.accent}" font-family="${FONT_SANS}" font-size="9.5">${esc(handle)}</text>
+          `;
+        }
+
+        /* 45 — Seasonal Dump Cover */
+        case "season_cover":
+          return `
+            <rect width="360" height="640" fill="${p.bg}"/>
+            <text x="180" y="294" text-anchor="middle" fill="${p.soft}" font-family="${FONT_SERIF}" font-size="230" font-weight="700">${esc(dt.slice(0, 2))}</text>
+            ${photoSlot(ctx, 0, 28, 224, 304, 192, 4)}
+            <rect x="28" y="224" width="304" height="192" rx="4" fill="none" stroke="${p.ink}" stroke-opacity="0.2" stroke-width="1"/>
+            <text x="180" y="106" text-anchor="middle" fill="${p.accent}" font-family="${FONT_MONO}" font-size="9" letter-spacing="3">${esc(meta)}</text>
+            <text x="180" y="468" text-anchor="middle" fill="${p.ink}" font-family="${FONT_SERIF}" font-size="36" letter-spacing="3">${esc(t.slice(0, 12))}</text>
+            ${renderLines(wrapLines(sub, 34, 2), 180, 502, 17, `text-anchor="middle" fill="${p.muted}" font-family="${FONT_SANS}" font-size="11.5"`)}
+            <text x="180" y="588" text-anchor="middle" fill="${p.accent}" font-family="${FONT_SANS}" font-size="9.5" letter-spacing="1.6">${esc(handle)}</text>
+          `;
+
+        /* 46 — Midnight Noir Frame */
+        case "noir_frame":
+          return `
+            <rect width="360" height="640" fill="#121210"/>
+            <rect x="24" y="56" width="312" height="528" fill="none" stroke="#EAE4D9" stroke-opacity="0.22" stroke-width="0.9"/>
+            <text x="180" y="96" text-anchor="middle" fill="#C9A87C" font-family="${FONT_MONO}" font-size="8.5" letter-spacing="3.5">${esc(meta)}</text>
+            ${photoSlot(ctx, 0, 52, 128, 256, 316, 0)}
+            <text x="180" y="486" text-anchor="middle" fill="#F4EFE6" font-family="${FONT_SANS}" font-size="18" font-weight="300" letter-spacing="5.5">${esc(t.slice(0, 16))}</text>
+            <line x1="154" y1="504" x2="206" y2="504" stroke="#C9A87C" stroke-width="0.9"/>
+            ${renderLines(wrapLines(sub, 32, 2), 180, 528, 16, `text-anchor="middle" fill="#A8A095" font-family="${FONT_SERIF}" font-size="11.5" font-style="italic"`)}
+            <text x="180" y="612" text-anchor="middle" fill="#7D766D" font-family="${FONT_MONO}" font-size="8.5" letter-spacing="2">${esc(dt)} • ${esc(handle)}</text>
+          `;
+
+        /* 47 — Lockscreen Aesthetic */
+        case "lockscreen":
+          return `
+            ${photoSlot(ctx, 0, 0, 0, 360, 640, 0)}
+            <rect width="360" height="640" fill="#0E0E12" opacity="0.38"/>
+            <rect x="166" y="42" width="28" height="4" rx="2" fill="#FFFFFF" opacity="0.5"/>
+            <text x="180" y="106" text-anchor="middle" fill="#F5F2EC" font-family="${FONT_SANS}" font-size="12" font-weight="500">${esc(dt)}</text>
+            <text x="180" y="178" text-anchor="middle" fill="#FFFFFF" font-family="${FONT_SANS}" font-size="78" font-weight="300" letter-spacing="-1">${esc(t.slice(0, 6))}</text>
+            <rect x="24" y="446" width="312" height="86" rx="18" fill="${p.surface}" fill-opacity="0.88"/>
+            <circle cx="52" cy="489" r="15" fill="${p.accent}"/>
+            <text x="52" y="494" text-anchor="middle" fill="${p.surface}" font-family="${FONT_SERIF}" font-size="14">✉</text>
+            <text x="78" y="476" fill="${p.ink}" font-family="${FONT_SANS}" font-size="11" font-weight="600">${esc(handle)}</text>
+            <text x="316" y="476" text-anchor="end" fill="${p.muted}" font-family="${FONT_SANS}" font-size="9">barusan</text>
+            ${renderLines(wrapLines(sub, 32, 2), 78, 496, 15, `fill="${p.ink}" font-family="${FONT_SANS}" font-size="11.5"`)}
+            <rect x="122" y="616" width="116" height="4" rx="2" fill="#FFFFFF" opacity="0.72"/>
+          `;
+
+        /* 48 — Sunset Aura Gradient */
+        case "aura":
+          return `
+            <defs>
+              <linearGradient id="${ctx.uid}-auBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="${p.bg}"/><stop offset="100%" stop-color="${p.soft}"/>
+              </linearGradient>
+              <radialGradient id="${ctx.uid}-au1" cx="40%" cy="38%" r="48%">
+                <stop offset="0%" stop-color="${p.accent}" stop-opacity="0.78"/><stop offset="100%" stop-color="${p.accent}" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="${ctx.uid}-au2" cx="65%" cy="62%" r="45%">
+                <stop offset="0%" stop-color="#E8A988" stop-opacity="0.65"/><stop offset="100%" stop-color="#E8A988" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="360" height="640" fill="url(#${ctx.uid}-auBg)"/>
+            <rect width="360" height="640" fill="url(#${ctx.uid}-au1)"/>
+            <rect width="360" height="640" fill="url(#${ctx.uid}-au2)"/>
+            <circle cx="180" cy="316" r="102" fill="${p.surface}" fill-opacity="0.22" stroke="${p.surface}" stroke-opacity="0.55" stroke-width="1"/>
+            <text x="180" y="96" text-anchor="middle" fill="${p.ink}" font-family="${FONT_MONO}" font-size="9" letter-spacing="3" opacity="0.75">${esc(dt)}</text>
+            ${renderLines(wrapLines(t, 16, 2), 180, 314, 34, `text-anchor="middle" fill="${p.ink}" font-family="${FONT_SERIF}" font-size="29" font-style="italic"`)}
+            ${renderLines(wrapLines(sub, 34, 2), 180, 376, 17, `text-anchor="middle" fill="${p.ink}" opacity="0.78" font-family="${FONT_SANS}" font-size="11.5"`)}
+            <text x="180" y="578" text-anchor="middle" fill="${p.ink}" opacity="0.65" font-family="${FONT_MONO}" font-size="8.5" letter-spacing="2.2">${esc(meta)} • ${esc(handle)}</text>
+          `;
+
+        /* 49 — Chat Bubble Confession */
+        case "chat_bubble":
+          return `
+            ${photoSlot(ctx, 0, 0, 0, 360, 640, 0)}
+            <rect width="360" height="640" fill="#0F0F12" opacity="0.52"/>
+            <text x="180" y="198" text-anchor="middle" fill="#D4CFC7" font-family="${FONT_MONO}" font-size="8.5" letter-spacing="2">${esc(dt)}</text>
+            <!-- Bubble left -->
+            <rect x="28" y="222" width="234" height="68" rx="18" fill="${p.surface}" fill-opacity="0.94"/>
+            ${renderLines(wrapLines(t, 26, 2), 46, 252, 18, `fill="${p.ink}" font-family="${FONT_SANS}" font-size="12.5"`)}
+            <!-- Bubble right -->
+            <rect x="86" y="314" width="246" height="86" rx="18" fill="${p.accent}"/>
+            ${renderLines(wrapLines(sub, 25, 3), 106, 346, 19, `fill="${p.surface}" font-family="${FONT_SANS}" font-size="12.5"`)}
+            <text x="326" y="422" text-anchor="end" fill="#CFCAC2" font-family="${FONT_SANS}" font-size="9">terkirim • ${esc(handle)}</text>
+          `;
+
+        /* 50 — Cinema Credits End */
+        case "credits":
+        default:
+          return `
+            <rect width="360" height="640" fill="#0E0E0D"/>
+            <line x1="130" y1="168" x2="230" y2="168" stroke="#4D4840" stroke-width="0.9"/>
+            <text x="180" y="232" text-anchor="middle" fill="#F4EFE6" font-family="${FONT_SERIF}" font-size="40" letter-spacing="5">${esc(t.slice(0, 12))}</text>
+            <text x="180" y="274" text-anchor="middle" fill="#C9A87C" font-family="${FONT_MONO}" font-size="10" letter-spacing="4">${esc(dt)}</text>
+            <text x="180" y="352" text-anchor="middle" fill="#7D766D" font-family="${FONT_MONO}" font-size="8" letter-spacing="2.4">STARRING</text>
+            <text x="180" y="372" text-anchor="middle" fill="#EAE4D9" font-family="${FONT_SANS}" font-size="12" letter-spacing="1.6">${esc(handle)}</text>
+            <text x="180" y="418" text-anchor="middle" fill="#7D766D" font-family="${FONT_MONO}" font-size="8" letter-spacing="2.4">CREDITS</text>
+            <text x="180" y="438" text-anchor="middle" fill="#EAE4D9" font-family="${FONT_SANS}" font-size="11.5" letter-spacing="1.2">${esc(meta)}</text>
+            ${renderLines(wrapLines(sub, 32, 2), 180, 502, 18, `text-anchor="middle" fill="#A8A095" font-family="${FONT_SERIF}" font-size="12.5" font-style="italic"`)}
+            <line x1="130" y1="564" x2="230" y2="564" stroke="#4D4840" stroke-width="0.9"/>
+          `;
+      }
+    }
+
+    function buildStorySVG(layout, opts = {}) {
+      const uid = opts.uid || `s-${layout.id}`;
+      const d = opts.draft || getDraft(layout);
+      const paletteId = opts.paletteOverride || state.globalPalette || d.palette;
+      const p = PALETTES[paletteId] || PALETTES.cream;
+      const grain = opts.grain !== undefined ? opts.grain : state.globalGrain;
+      const filterId = opts.filterId || d.filter || "none";
+      const photos = opts.photos || state.photos[layout.id] || [];
+      const showStamp = !!opts.retroStamp;
+      const ctx = { uid, layout, p, d, photos, filterId };
+
+      const grainDefs = grain ? `
+        <filter id="${uid}-grain" x="0%" y="0%" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" stitchTiles="stitch" result="noise"/>
+          <feColorMatrix type="saturate" values="0" in="noise" result="gray"/>
+          <feComponentTransfer in="gray" result="softNoise"><feFuncA type="linear" slope="0.06"/></feComponentTransfer>
+        </filter>` : "";
+
+      const retroStamp = showStamp
+        ? `<text x="328" y="614" text-anchor="end" fill="#FF7B29" font-family="${FONT_MONO}" font-size="14" font-weight="700" letter-spacing="2" opacity="0.92">'26 12 28</text>`
+        : "";
+
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" width="${opts.width || 360}" height="${opts.height || 640}" class="${opts.className || "story-card-svg"}">
+        <defs>
+          ${grainDefs}
+          ${getPhotoFilterDefs(uid, filterId)}
+        </defs>
+        ${buildLayoutBody(ctx)}
+        ${retroStamp}
+        ${grain ? `<rect width="360" height="640" filter="url(#${uid}-grain)" pointer-events="none"/>` : ""}
+      </svg>`;
+    }
+
+    /* ------------------- FILTER & UI RENDERING ------------------- */
+    function getFilteredLayouts() {
+      const q = state.search.trim().toLowerCase();
+      return LAYOUTS.filter(l => {
+        if (state.onlyFavs && !state.favorites.includes(l.id)) return false;
+        if (state.category !== "semua" && l.category !== state.category) return false;
+        if (q) {
+          const hay = `${l.num} ${l.name} ${l.category} ${CAT_LABELS[l.category]} ${l.desc} ${l.tags}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderCategoryBar() {
+      const bar = document.getElementById("categoryBar");
+      bar.innerHTML = CATEGORIES.map(cat => {
+        const count = cat.id === "semua" ? LAYOUTS.length : LAYOUTS.filter(l => l.category === cat.id).length;
+        const active = state.category === cat.id;
+        return `<button type="button" data-cat="${cat.id}" class="tab-pill whitespace-nowrap text-xs px-3 py-1.5 rounded-full border ${
+          active
+            ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] font-medium"
+            : "bg-[var(--card)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]"
+        }">${cat.label} <span class="opacity-70 ml-0.5 tabular-nums">${count}</span></button>`;
+      }).join("");
+      bar.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.category = btn.dataset.cat;
+          renderCategoryBar();
+          renderGallery();
+        });
+      });
+    }
+
+    function renderGlobalPaletteBar() {
+      const bar = document.getElementById("globalPaletteBar");
+      const resetBtn = `<button type="button" data-pal="" title="Warna asli tiap layout" class="text-xs px-2 py-1 rounded-md border ${
+        state.globalPalette === null
+          ? "border-[var(--primary)] text-[var(--foreground)] font-medium bg-[var(--secondary)]"
+          : "border-[var(--border)] text-[var(--muted-foreground)]"
+      }">Asli</button>`;
+      const swatches = Object.entries(PALETTES).map(([id, pal]) => {
+        const active = state.globalPalette === id;
+        return `<button type="button" data-pal="${id}" title="${pal.name}" class="w-5 h-5 rounded-full border-2 transition ${
+          active ? "border-[var(--primary)] scale-110" : "border-[var(--border)] hover:scale-105"
+        }" style="background:${pal.bg}; box-shadow: inset 0 0 0 3px ${pal.accent};"></button>`;
+      }).join("");
+      bar.innerHTML = resetBtn + swatches;
+      bar.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.globalPalette = btn.dataset.pal || null;
+          renderGlobalPaletteBar();
+          renderGallery();
+        });
+      });
+    }
+
+    function updateFavBadge() {
+      document.getElementById("favCount").textContent = state.favorites.length;
+      const favBtn = document.getElementById("favFilterBtn");
+      const favIcon = document.getElementById("favFilterIcon");
+      if (state.onlyFavs) {
+        favBtn.classList.add("border-[var(--primary)]", "bg-[var(--secondary)]");
+        favIcon.setAttribute("fill", "currentColor");
+      } else {
+        favBtn.classList.remove("border-[var(--primary)]", "bg-[var(--secondary)]");
+        favIcon.setAttribute("fill", "none");
+      }
+    }
+
+    function renderGallery() {
+      const grid = document.getElementById("galleryGrid");
+      const empty = document.getElementById("emptyState");
+      const summary = document.getElementById("resultSummary");
+      const resetBtn = document.getElementById("resetFiltersBtn");
+      const list = getFilteredLayouts();
+
+      summary.innerHTML = `Menampilkan <strong class="text-[var(--foreground)] font-semibold">${list.length}</strong> dari 50 layout estetik${state.onlyFavs ? " (Favorit)" : ""}`;
+      const hasFilter = state.category !== "semua" || state.search.trim() !== "" || state.onlyFavs || state.globalPalette !== null;
+      resetBtn.classList.toggle("hidden", !hasFilter);
+
+      if (!list.length) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+      empty.classList.add("hidden");
+
+      grid.innerHTML = list.map(layout => {
+        const isFav = state.favorites.includes(layout.id);
+        const svg = buildStorySVG(layout, { uid: `g-${layout.id}`, className: "story-card-svg" });
+        return `
+          <article class="story-hover group relative rounded-2xl bg-[var(--card)] border border-[var(--border)] p-2 flex flex-col cursor-pointer" data-open="${layout.id}" tabindex="0" role="button" aria-label="Buka layout ${layout.num} ${esc(layout.name)}">
+            <div class="relative rounded-xl overflow-hidden border border-[var(--border)]/60">
+              <div class="card-preview-inner">${svg}</div>
+              <div class="opacity-0 group-hover:opacity-100 transition-opacity absolute inset-x-0 bottom-0 p-2 bg-gradient-to-t from-black/65 to-transparent flex justify-center">
+                <span class="text-xs font-medium text-white px-2.5 py-1 rounded-full bg-white/20 backdrop-blur-sm">Edit &amp; Unduh</span>
+              </div>
+            </div>
+            <div class="pt-2.5 px-1 pb-0.5 flex items-center justify-between gap-2 min-w-0">
+              <div class="min-w-0 flex-1">
+                <h3 class="text-xs sm:text-sm font-semibold truncate">${esc(layout.name)}</h3>
+                <p class="text-xs text-[var(--muted-foreground)] truncate mt-0.5"><span class="font-mono font-medium">#${layout.num}</span> • ${CAT_LABELS[layout.category]}</p>
+              </div>
+              <button type="button" data-fav="${layout.id}" aria-label="Favoritkan ${esc(layout.name)}" class="w-7 h-7 rounded-full flex items-center justify-center shrink-0 border border-[var(--border)] hover:border-[var(--primary)] bg-[var(--background)] text-[var(--muted-foreground)] transition">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="${isFav ? "#EF4444" : "none"}" stroke="${isFav ? "#EF4444" : "currentColor"}" stroke-width="2">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("[data-open]").forEach(card => {
+        card.addEventListener("click", e => {
+          if (e.target.closest("[data-fav]")) return;
+          openEditor(card.dataset.open);
+        });
+        card.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openEditor(card.dataset.open);
+          }
+        });
+      });
+      grid.querySelectorAll("[data-fav]").forEach(btn => {
+        btn.addEventListener("click", e => {
+          e.stopPropagation();
+          toggleFavorite(btn.dataset.fav);
+        });
+      });
+    }
+
+    function toggleFavorite(id) {
+      const idx = state.favorites.indexOf(id);
+      if (idx >= 0) {
+        state.favorites.splice(idx, 1);
+        showToast("Dihapus dari favorit");
+      } else {
+        state.favorites.push(id);
+        showToast("Disimpan ke favorit ♥");
+      }
+      saveJSON(STORAGE_FAV, state.favorites);
+      updateFavBadge();
+      renderGallery();
+      if (state.activeId === id) updateEditorFavBtn();
+    }
+
+    /* ------------------- EDITOR MODAL ------------------- */
+    function getActiveLayout() {
+      return LAYOUTS.find(l => l.id === state.activeId) || null;
+    }
+
+    function updateEditorFavBtn() {
+      const icon = document.getElementById("editorFavIcon");
+      const isFav = state.favorites.includes(state.activeId);
+      icon.setAttribute("fill", isFav ? "#EF4444" : "none");
+      icon.setAttribute("stroke", isFav ? "#EF4444" : "currentColor");
+    }
+
+    function renderEditorPreview() {
+      const layout = getActiveLayout();
+      if (!layout) return;
+      const d = getDraft(layout);
+      const svg = buildStorySVG(layout, {
+        uid: `ed-${layout.id}`,
+        draft: d,
+        paletteOverride: d.palette,
+        grain: document.getElementById("editorGrainToggle").checked,
+        retroStamp: document.getElementById("editorStampToggle").checked,
+        className: "story-card-svg rounded-none",
+      });
+      document.getElementById("editorPreviewMount").innerHTML = svg;
+      document.getElementById("safeHandleText").textContent = d.handle || "@akunmu";
+    }
+
+    function renderEditorControls(layout) {
+      const d = getDraft(layout);
+      document.getElementById("editorBadge").textContent = `#${layout.num}`;
+      document.getElementById("editorTitle").textContent = layout.name;
+      document.getElementById("editorCat").textContent = CAT_LABELS[layout.category];
+      document.getElementById("editorDesc").textContent = layout.desc;
+      document.getElementById("editorTip").textContent = layout.tip;
+      document.getElementById("editorCaptionPreview").textContent = `"${layout.caption}"`;
+
+      document.getElementById("inputTitle").value = d.title;
+      document.getElementById("inputSubtitle").value = d.subtitle;
+      document.getElementById("inputDate").value = d.date;
+      document.getElementById("inputMeta").value = d.meta;
+      document.getElementById("inputHandle").value = d.handle;
+      document.getElementById("editorGrainToggle").checked = state.globalGrain;
+      document.getElementById("editorStampToggle").checked = !!state.stampOverride[layout.id];
+      document.getElementById("editorPaletteName").textContent = PALETTES[d.palette]?.name || "";
+
+      // Palette grid
+      const pg = document.getElementById("editorPaletteGrid");
+      pg.innerHTML = Object.entries(PALETTES).map(([id, pal]) => `
+        <button type="button" data-epal="${id}" class="flex flex-col items-center gap-1 p-1.5 rounded-lg border text-xs transition ${
+          d.palette === id ? "border-[var(--primary)] bg-[var(--secondary)] font-medium" : "border-[var(--border)] hover:border-[var(--muted-foreground)]"
+        }">
+          <span class="w-full h-5 rounded-md border border-black/10" style="background: linear-gradient(135deg, ${pal.bg} 55%, ${pal.accent} 55%);"></span>
+          <span class="truncate w-full text-center text-[11px]">${pal.name.split(" ")[0]}</span>
+        </button>
+      `).join("");
+      pg.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          setDraft(layout.id, { palette: btn.dataset.epal });
+          renderEditorControls(layout);
+          renderEditorPreview();
+          renderGallery();
+        });
+      });
+
+      // Photo slots
+      const pc = document.getElementById("photoSlotsContainer");
+      const cb = document.getElementById("clearPhotosBtn");
+      if (layout.slots === 0) {
+        pc.innerHTML = `<p class="col-span-full text-xs text-[var(--muted-foreground)] italic">Layout ini berbasis tipografi &amp; ilustrasi murni — tidak memerlukan foto.</p>`;
+        cb.classList.add("hidden");
+      } else {
+        cb.classList.remove("hidden");
+        const uploaded = state.photos[layout.id] || [];
+        pc.innerHTML = Array.from({ length: layout.slots }).map((_, i) => {
+          const hasImg = !!uploaded[i];
+          const scName = SCENE_LABELS[layout.scenes[i] || "coffee"] || "Ilustrasi";
+          return `
+            <label class="relative flex flex-col items-center justify-center p-2.5 rounded-xl border border-dashed cursor-pointer text-center transition ${
+              hasImg ? "border-[var(--primary)] bg-[var(--secondary)]/60" : "border-[var(--border)] hover:border-[var(--primary)]"
+            }">
+              <input type="file" accept="image/*" data-slot="${i}" class="hidden" />
+              <span class="text-xs font-medium">${hasImg ? `Foto #${i + 1} ✓` : `Upload #${i + 1}`}</span>
+              <span class="text-[11px] text-[var(--muted-foreground)] mt-0.5 truncate max-w-full">${hasImg ? "Klik ganti" : scName}</span>
+            </label>
+          `;
+        }).join("");
+        pc.querySelectorAll("input[type='file']").forEach(inp => {
+          inp.addEventListener("change", () => {
+            const file = inp.files && inp.files[0];
+            if (!file) return;
+            const slotIdx = Number(inp.dataset.slot);
+            const reader = new FileReader();
+            reader.onload = ev => {
+              const rawUrl = ev.target.result;
+              const img = new Image();
+              img.onload = () => {
+                const MAX = 1400;
+                let w = img.naturalWidth || img.width;
+                let h = img.naturalHeight || img.height;
+                if (w > MAX || h > MAX) {
+                  const scale = MAX / Math.max(w, h);
+                  w = Math.round(w * scale);
+                  h = Math.round(h * scale);
+                }
+                try {
+                  const c = document.createElement("canvas");
+                  c.width = w;
+                  c.height = h;
+                  c.getContext("2d").drawImage(img, 0, 0, w, h);
+                  const compressed = c.toDataURL("image/jpeg", 0.88);
+                  if (!state.photos[layout.id]) state.photos[layout.id] = [];
+                  state.photos[layout.id][slotIdx] = compressed;
+                } catch {
+                  if (!state.photos[layout.id]) state.photos[layout.id] = [];
+                  state.photos[layout.id][slotIdx] = rawUrl;
+                }
+                renderEditorControls(layout);
+                renderEditorPreview();
+                renderGallery();
+                showToast(`Foto #${slotIdx + 1} dipasang`);
+              };
+              img.onerror = () => {
+                if (!state.photos[layout.id]) state.photos[layout.id] = [];
+                state.photos[layout.id][slotIdx] = rawUrl;
+                renderEditorControls(layout);
+                renderEditorPreview();
+                renderGallery();
+                showToast(`Foto #${slotIdx + 1} dipasang`);
+              };
+              img.src = rawUrl;
+            };
+            reader.readAsDataURL(file);
+          });
+        });
+      }
+
+      // Photo filter chips
+      const fb = document.getElementById("photoFilterBar");
+      fb.innerHTML = PHOTO_FILTERS.map(f => `
+        <button type="button" data-filter="${f.id}" class="text-xs px-2.5 py-1 rounded-full border transition ${
+          d.filter === f.id
+            ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] font-medium"
+            : "bg-[var(--background)] border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+        }">${f.label}</button>
+      `).join("");
+      fb.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          setDraft(layout.id, { filter: btn.dataset.filter });
+          renderEditorControls(layout);
+          renderEditorPreview();
+          renderGallery();
+        });
+      });
+
+      updateEditorFavBtn();
+    }
+
+    function openEditor(id) {
+      const layout = LAYOUTS.find(l => l.id === id);
+      if (!layout) return;
+      state.activeId = id;
+      renderEditorControls(layout);
+      renderEditorPreview();
+      document.getElementById("editorModal").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeEditor() {
+      state.activeId = null;
+      document.getElementById("editorModal").classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    function stepEditor(delta) {
+      if (!state.activeId) return;
+      const list = getFilteredLayouts();
+      const pool = list.length ? list : LAYOUTS;
+      const idx = pool.findIndex(l => l.id === state.activeId);
+      const next = pool[(idx + delta + pool.length) % pool.length];
+      openEditor(next.id);
+    }
+
+    /* ------------------- EXPORT 1080x1920 PNG & SVG ------------------- */
+    let lastExport = { pngUrl: null, pngBlob: null, filename: "snapgram.png" };
+
+    function isIOSOrMobile() {
+      const ua = navigator.userAgent || "";
+      const ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      const mobile = /Android|webOS|BlackBerry|IEMobile|Opera Mini/i.test(ua);
+      return ios || mobile;
+    }
+
+    function buildExportSVG(includeGrain = true) {
+      const layout = getActiveLayout();
+      if (!layout) return null;
+      const d = getDraft(layout);
+      return buildStorySVG(layout, {
+        uid: `exp-${layout.id}-${Date.now()}`,
+        draft: d,
+        paletteOverride: d.palette,
+        grain: includeGrain ? document.getElementById("editorGrainToggle").checked : false,
+        retroStamp: document.getElementById("editorStampToggle").checked,
+        width: 1080,
+        height: 1920,
+      });
+    }
+
+    // Grain film digambar langsung di Canvas 2D agar Safari iOS tidak gagal merender <feTurbulence>
+    function applyCanvasGrain(ctx2d, w, h, alpha = 14) {
+      const imgData = ctx2d.getImageData(0, 0, w, h);
+      const data = imgData.data;
+      for (let i = 0; i < data.length; i += 4) {
+        const n = (Math.random() - 0.5) * alpha * 2;
+        data[i] = Math.min(255, Math.max(0, data[i] + n));
+        data[i + 1] = Math.min(255, Math.max(0, data[i + 1] + n));
+        data[i + 2] = Math.min(255, Math.max(0, data[i + 2] + n));
+      }
+      ctx2d.putImageData(imgData, 0, 0);
+    }
+
+    function loadSvgToImage(svgText) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        const dataUri = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgText);
+        img.onload = () => resolve(img);
+        img.onerror = () => {
+          // Fallback ke Blob URL bila data URI ditolak
+          const blob = new Blob([svgText], { type: "image/svg+xml;charset=utf-8" });
+          const blobUrl = URL.createObjectURL(blob);
+          const img2 = new Image();
+          img2.onload = () => { URL.revokeObjectURL(blobUrl); resolve(img2); };
+          img2.onerror = () => { URL.revokeObjectURL(blobUrl); reject(new Error("SVG render failed")); };
+          img2.src = blobUrl;
+        };
+        img.src = dataUri;
+      });
+    }
+
+    function openSaveModal(pngUrl, pngBlob, filename) {
+      lastExport = { pngUrl, pngBlob, filename };
+      document.getElementById("savePreviewImg").src = pngUrl;
+      const shareBtn = document.getElementById("shareNativeBtn");
+      const canShareFiles = !!(
+        pngBlob &&
+        navigator.share &&
+        typeof File !== "undefined" &&
+        (!navigator.canShare || navigator.canShare({ files: [new File([pngBlob], filename, { type: "image/png" })] }))
+      );
+      shareBtn.classList.toggle("hidden", !canShareFiles);
+      document.getElementById("saveModal").classList.remove("hidden");
+    }
+
+    function closeSaveModal() {
+      document.getElementById("saveModal").classList.add("hidden");
+    }
+
+    function triggerDownload(url, filename) {
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    async function exportPNG() {
+      const layout = getActiveLayout();
+      if (!layout) return;
+      // Nonaktifkan <feTurbulence> di SVG saat ekspor agar aman di WebKit / Safari iOS
+      const svgText = buildExportSVG(false);
+      if (!svgText) return;
+      const wantGrain = document.getElementById("editorGrainToggle").checked;
+      const filename = `snapgram-${layout.num}-${layout.render}.png`;
+      showToast("Menyiapkan PNG 1080×1920...");
+      try {
+        const img = await loadSvgToImage(svgText);
+        const canvas = document.createElement("canvas");
+        canvas.width = 1080;
+        canvas.height = 1920;
+        const c = canvas.getContext("2d");
+        c.fillStyle = "#ffffff";
+        c.fillRect(0, 0, 1080, 1920);
+        c.drawImage(img, 0, 0, 1080, 1920);
+        if (wantGrain) {
+          try { applyCanvasGrain(c, 1080, 1920, 10); } catch {}
+        }
+        const pngUrl = canvas.toDataURL("image/png");
+        const pngBlob = await new Promise(res => canvas.toBlob(res, "image/png"));
+        if (isIOSOrMobile()) {
+          openSaveModal(pngUrl, pngBlob, filename);
+          showToast("Tekan & tahan gambar untuk Simpan ke Foto");
+        } else {
+          triggerDownload(pngUrl, filename);
+          openSaveModal(pngUrl, pngBlob, filename);
+          showToast("PNG 1080×1920 siap disimpan ✓");
+        }
+      } catch (err) {
+        showToast("Gagal membuat PNG — coba matikan filter foto atau Unduh SVG");
+      }
+    }
+
+    document.getElementById("closeSaveModalBtn").addEventListener("click", closeSaveModal);
+    document.getElementById("saveModal").addEventListener("click", e => {
+      if (e.target.id === "saveModal") closeSaveModal();
+    });
+    document.getElementById("directDownloadBtn").addEventListener("click", () => {
+      if (!lastExport.pngUrl) return;
+      triggerDownload(lastExport.pngUrl, lastExport.filename);
+      showToast("File PNG diunduh (cek Folder Unduhan/Files)");
+    });
+    document.getElementById("shareNativeBtn").addEventListener("click", async () => {
+      if (!lastExport.pngBlob) return;
+      try {
+        const file = new File([lastExport.pngBlob], lastExport.filename, { type: "image/png" });
+        await navigator.share({ files: [file], title: "Snapgram Studio" });
+      } catch (err) {
+        if (err && err.name !== "AbortError") {
+          showToast("Gunakan tekan & tahan gambar → Simpan ke Foto");
+        }
+      }
+    });
+
+    function exportSVGFile() {
+      const layout = getActiveLayout();
+      if (!layout) return;
+      const svgText = buildExportSVG();
+      const blob = new Blob([svgText], { type: "image/svg+xml;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `snapgram-${layout.num}-${layout.render}.svg`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast("File SVG berhasil diunduh ✓");
+    }
+
+    /* ------------------- TOAST ------------------- */
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add("hidden"), 2200);
+    }
+
+    /* ------------------- EVENT BINDINGS ------------------- */
+    document.getElementById("searchInput").addEventListener("input", e => {
+      state.search = e.target.value;
+      renderGallery();
+    });
+
+    document.getElementById("favFilterBtn").addEventListener("click", () => {
+      state.onlyFavs = !state.onlyFavs;
+      updateFavBadge();
+      renderGallery();
+    });
+
+    document.getElementById("randomBtn").addEventListener("click", () => {
+      const pool = getFilteredLayouts();
+      const list = pool.length ? pool : LAYOUTS;
+      const pick = list[Math.floor(Math.random() * list.length)];
+      openEditor(pick.id);
+    });
+
+    document.getElementById("toggleGrainGlobal").addEventListener("click", () => {
+      state.globalGrain = !state.globalGrain;
+      document.getElementById("grainGlobalLabel").textContent = state.globalGrain ? "Aktif" : "Mati";
+      renderGallery();
+    });
+
+    function resetAllFilters() {
+      state.category = "semua";
+      state.search = "";
+      state.onlyFavs = false;
+      state.globalPalette = null;
+      document.getElementById("searchInput").value = "";
+      updateFavBadge();
+      renderCategoryBar();
+      renderGlobalPaletteBar();
+      renderGallery();
+    }
+    document.getElementById("resetFiltersBtn").addEventListener("click", resetAllFilters);
+    document.getElementById("emptyResetBtn").addEventListener("click", resetAllFilters);
+
+    document.getElementById("closeModalBtn").addEventListener("click", closeEditor);
+    document.getElementById("editorModal").addEventListener("click", e => {
+      if (e.target.id === "editorModal") closeEditor();
+    });
+    document.getElementById("prevLayoutBtn").addEventListener("click", () => stepEditor(-1));
+    document.getElementById("nextLayoutBtn").addEventListener("click", () => stepEditor(1));
+    document.getElementById("editorFavBtn").addEventListener("click", () => {
+      if (state.activeId) toggleFavorite(state.activeId);
+    });
+
+    document.getElementById("safeAreaToggle").addEventListener("change", e => {
+      document.getElementById("igSafeOverlay").classList.toggle("hidden", !e.target.checked);
+    });
+
+    document.getElementById("clearPhotosBtn").addEventListener("click", () => {
+      if (!state.activeId) return;
+      delete state.photos[state.activeId];
+      renderEditorControls(getActiveLayout());
+      renderEditorPreview();
+      renderGallery();
+      showToast("Dikembalikan ke ilustrasi bawaan");
+    });
+
+    [["inputTitle", "title"], ["inputSubtitle", "subtitle"], ["inputDate", "date"], ["inputMeta", "meta"], ["inputHandle", "handle"]].forEach(([elId, key]) => {
+      document.getElementById(elId).addEventListener("input", e => {
+        if (!state.activeId) return;
+        setDraft(state.activeId, { [key]: e.target.value });
+        renderEditorPreview();
+        renderGallery();
+      });
+    });
+
+    document.getElementById("editorGrainToggle").addEventListener("change", renderEditorPreview);
+    document.getElementById("editorStampToggle").addEventListener("change", e => {
+      if (state.activeId) state.stampOverride[state.activeId] = e.target.checked;
+      renderEditorPreview();
+    });
+
+    document.getElementById("exportPngBtn").addEventListener("click", exportPNG);
+    document.getElementById("exportSvgBtn").addEventListener("click", exportSVGFile);
+    document.getElementById("copyCaptionBtn").addEventListener("click", async () => {
+      const layout = getActiveLayout();
+      if (!layout) return;
+      try {
+        await navigator.clipboard.writeText(layout.caption);
+        showToast("Caption disalin ke clipboard ✓");
+      } catch {
+        showToast(layout.caption);
+      }
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && !document.getElementById("saveModal").classList.contains("hidden")) {
+        closeSaveModal();
+        return;
+      }
+      if (!state.activeId) return;
+      if (e.key === "Escape") closeEditor();
+      if (e.key === "ArrowLeft" && !["INPUT", "TEXTAREA"].includes(e.target.tagName)) stepEditor(-1);
+      if (e.key === "ArrowRight" && !["INPUT", "TEXTAREA"].includes(e.target.tagName)) stepEditor(1);
+    });
+
+    /* ------------------- INIT ------------------- */
+    renderCategoryBar();
+    renderGlobalPaletteBar();
+    updateFavBadge();
+    renderGallery();
+  </script>
+</body>
+</html>
